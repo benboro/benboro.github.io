@@ -12,6 +12,7 @@
  */
 
 import { BOOTH_TIER_CODE } from './data.js';
+import { gameTypeInfo } from './format.js';
 import { familyKey } from './palette.js';
 import { defaultState, passesFadeFilters, personOnGame } from './select.js';
 import { crewIndex } from './crew-groups.js';
@@ -22,6 +23,16 @@ export { isUnplayedGame } from './weekend.js';
 
 /** The synthetic network a null network points at in the facade (client-side only). */
 export const TBA_NETWORK = Object.freeze({ id: 'tba', name: 'Network TBA', family: 'other' });
+
+/**
+ * The synthetic team a null side points at in the facade (client-side only): a CFP game
+ * announced before its teams are set (2.12.0, data/reference/cfp_slots.csv). It has no slug, so
+ * no School pick ever matches it.
+ */
+export const TBD_TEAM = Object.freeze({ name: 'TBD' });
+
+/** The conference of a TBD side (client-side only), so a panel reads "TBD", not "Not recorded". */
+export const TBD_CONFERENCE = Object.freeze({ name: 'TBD', is_fbs: false });
 
 /**
  * The label of the week whose Monday-to-Sunday window holds an ET date.
@@ -77,7 +88,17 @@ export function scheduledFacade(data) {
   const raw = data.scheduledRaw ?? { season: [] };
   const n = raw.season.length;
   const tbaIdx = data.lookups.networks.length;
-  const lookups = { ...data.lookups, networks: [...data.lookups.networks, TBA_NETWORK] };
+  const tbdIdx = data.lookups.teams.length;
+  const tbdConfIdx = data.lookups.conferences.length;
+  const lookups = {
+    ...data.lookups,
+    networks: [...data.lookups.networks, TBA_NETWORK],
+    teams: [...data.lookups.teams, TBD_TEAM],
+    conferences: [...data.lookups.conferences, TBD_CONFERENCE],
+  };
+  // A TBD side (null team) reads conference "TBD" too.
+  const sideConference = (side) => (raw[`${side}_conference`] ?? nulls())
+    .map((v, j) => (raw[`${side}_team`]?.[j] == null ? tbdConfIdx : v));
   const nulls = () => new Array(n).fill(null);
   const booths = lookups.booths ?? [];
   const booth = Array.from({ length: n }, (_, j) => scheduledBoothIndex(booths, data.lookups.networks, raw, j));
@@ -94,6 +115,10 @@ export function scheduledFacade(data) {
   const t = {
     ...raw,
     network: (raw.network ?? nulls()).map((v) => v ?? tbaIdx),
+    away_team: (raw.away_team ?? []).map((v) => v ?? tbdIdx),
+    home_team: (raw.home_team ?? []).map((v) => v ?? tbdIdx),
+    away_conference: sideConference('away'),
+    home_conference: sideConference('home'),
     outlets: raw.outlets ?? Array.from({ length: n }, () => []),
     place: raw.place ?? nulls(),
     away_points: nulls(),
@@ -110,8 +135,10 @@ export function scheduledFacade(data) {
     crew_source_url: raw.crew_source_url ?? nulls(),
     crew_source_label: raw.crew_source_label ?? nulls(),
     s506_url: nulls(),
-    playoff_round: nulls(),
-    bowl: nulls(),
+    // 2.11.0: a scheduled postseason game carries its CFP round and bowl (the bowl tag and CFP
+    // mark); an older payload without the columns reads as regular season.
+    playoff_round: raw.playoff_round ?? nulls(),
+    bowl: raw.bowl ?? nulls(),
     // 2.9.0: a scheduled rivalry meeting carries its rivalry (the This weekend rivalry icon);
     // an older payload without the column reads as no rivalry.
     rivalry: raw.rivalry ?? nulls(),
@@ -119,7 +146,7 @@ export function scheduledFacade(data) {
     // kickoff reads "viewership not posted yet" (18-13 F3).
     cause: new Array(n).fill('pending'),
     booth,
-    game_type: new Array(n).fill('regular'),
+    game_type: raw.game_type ?? new Array(n).fill('regular'),
     crew: raw.crew ?? Array.from({ length: n }, () => []),
     flags: Array.from({ length: n }, () => []),
     rr_urls: Array.from({ length: n }, () => []),
@@ -156,6 +183,39 @@ function mainName(obj, i, role) {
 /** A conference's display name from its lookup index; null for no index or an unknown one. */
 function conferenceName(obj, idx) {
   return idx == null ? null : (obj.lookups.conferences?.[idx]?.name ?? null);
+}
+
+/**
+ * The bowl a postseason game is played at, for its This weekend bronze frame and name tag (user
+ * 2026-12-16): any bowl game, or a CFP game in a round played at a bowl. `name` is the bowl's
+ * core name (never the sponsor), or null while `bowls.csv` has no name for it: the frame still
+ * shows, so a CFP game at a bowl never takes the look of one away from a bowl, and only the tag
+ * waits for the name (adversarial review 2026-12-17). `full` is the tooltip and accessible name:
+ * "Cotton Bowl, CFP quarterfinal", "Cotton Bowl", or without a name the round or "Bowl game".
+ * Null for a regular-season game and a CFP game away from a bowl (it gets only the CFP mark).
+ * @param {object} obj - `data` or the scheduled facade.
+ * @param {number} i
+ * @returns {{name: string|null, full: string}|null}
+ */
+export function weekendEvent(obj, i) {
+  const info = gameTypeInfo(obj, i);
+  if (info == null) return null;
+  const cfp = info.kind === 'playoff';
+  if (cfp && !info.atBowl) return null;
+  const core = obj.lookups.bowls?.[obj.t.bowl?.[i]]?.core ?? null;
+  if (core == null) return { name: null, full: cfp ? info.label : 'Bowl game' };
+  return { name: core, full: cfp ? `${core}, ${info.label}` : core };
+}
+
+/**
+ * A CFP game's round label ("CFP first round"), for its CFP mark; null for any other game.
+ * @param {object} obj - `data` or the scheduled facade.
+ * @param {number} i
+ * @returns {string|null}
+ */
+export function weekendPlayoff(obj, i) {
+  const info = gameTypeInfo(obj, i);
+  return info?.kind === 'playoff' ? info.label : null;
 }
 
 function weekendGame(data, obj, block, i, week, weekend) {
@@ -198,6 +258,10 @@ function weekendGame(data, obj, block, i, week, weekend) {
     venue: placeIdx == null ? null : (obj.lookups.venues?.[placeIdx] ?? null),
     // The rivalry's name (the cell's swords icon and its accessible name), or null.
     rivalry: obj.lookups.rivalries?.[t.rivalry?.[i]]?.name ?? null,
+    // The bowl it is played at (the cell's frame and name tag), or null.
+    event: weekendEvent(obj, i),
+    // A CFP game's round label (the cell's CFP mark), or null.
+    playoff: weekendPlayoff(obj, i),
   };
 }
 
