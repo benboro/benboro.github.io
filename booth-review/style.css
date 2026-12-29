@@ -1,5 +1,3 @@
-/* booth-review — hand-written CSS. No remote imports; fonts are self-hosted same-origin woff2 files under fonts/. */
-
 @font-face {
   font-family: "Latin Modern Demi";
   font-style: normal;
@@ -28,26 +26,20 @@
   font-display: swap;
   src: url("fonts/roboto-condensed-latin-400-normal.woff2") format("woff2");
 }
-
 html {
   font-synthesis: none;
 }
-
-/* Phone breakpoint: 480px and under; desktop 481px and up (mirrors site/modules/breakpoints.js). */
 :root {
   color-scheme: light;
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 24px;
-  /* The two vertical-rhythm gaps (SHELL-04). No other rule may set either: filter bar
-     bottom to selection row top, and tab row bottom to the first module top. */
   --gap-filters-band: 8px;
   --gap-bar-content: 16px;
   --space-xl: 32px;
   --space-2xl: 48px;
   --space-3xl: 64px;
-
   --serif: "Latin Modern Demi", Georgia, serif;
   --sans: "Roboto", Arial, sans-serif;
   --plot: "Roboto Condensed", Arial, sans-serif;
@@ -57,34 +49,25 @@ html {
   --font-display: 600 27px/1.1 var(--serif);
   --weight-regular: 400;
   --weight-semibold: 600;
-
   --bg: #F5F7F6;
   --surface: #EBEFED;
-  /* The modal's ground. The dialog and its close button both read it, so the x can never
-     carry a fill of its own; it follows --bg into dark mode. */
   --modal-bg: var(--bg);
   --ink: #1E2321;
   --muted: #5A6460;
   --rule: #DAE0DD;
   --rule-strong: #C0C9C5;
   --accent: #1B4F5C;
-  /* The CFB lead-booth frame on This weekend (user 2026-10-30: gold, both themes). */
   --lead-frame: #E8AE00;
   --accent-soft: #E3EDEF;
   --accent-soft-hover: #D3E3E7;
   --disabled: #8E9894;
   --legend-none: #687270;
   --error: #B3261E;
-  /* Game-type icon colors (notes-4 A1/A2a follow-up): trophy = gold, bowl =
-     bronze/copper, rivalry = deep rose. Each reaches 3:1 non-text
-     contrast (WCAG 1.4.11) against --bg and --surface. */
   --game-playoff: #A37800;
   --game-bowl: #A8501C;
   --game-rivalry: #8F2D3A;
   --game-playoff-text: #7A5A00;
-  /* Text on a --game-bowl fill (This weekend's bowl name tags): 5.5:1 light, 5.9:1 dark. */
   --game-bowl-ink: #FFFFFF;
-  /* MLB Apple crews rank pills (16-UI-SPEC): text on fill at 4.5:1, border at 3:1 on --bg and --accent-soft. */
   --pill-gold-fill: #F2DFA0;
   --pill-gold-ink: #5C4300;
   --pill-gold-edge: #8A6A12;
@@ -92,8 +75,6 @@ html {
   --pill-silver-ink: #3B3F46;
   --pill-silver-edge: #80858D;
 }
-
-/* Phase 17 dark tokens. The data-theme attribute is the only theme hook. */
 [data-theme="dark"] {
   color-scheme: dark;
   --bg: #191D1C;
@@ -121,9 +102,6 @@ html {
   --pill-silver-ink: #D9DBDF;
   --pill-silver-edge: #8E939B;
 }
-
-/* A dark-theme page prints light (review 6e): paper is white, so the print restates the light
-   colour tokens above for every token the dark block redefines. */
 @media print {
   [data-theme="dark"] {
     color-scheme: light;
@@ -153,11 +131,9 @@ html {
     --pill-silver-edge: #80858D;
   }
 }
-
 * {
   box-sizing: border-box;
 }
-
 html, body {
   margin: 0;
   padding: 0;
@@ -166,22 +142,16 @@ html, body {
   font: var(--font-body);
   font-weight: var(--weight-regular);
 }
-
 a {
   color: var(--ink);
   text-decoration: underline;
 }
-
-/* Form controls take the UA's own text color rather than inheriting it, which
-   is unreadable on the dark theme; element-level so any id/class rule wins. */
 button {
   color: inherit;
 }
-
 [hidden] {
   display: none !important;
 }
-
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -190,71 +160,49 @@ button {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
 h1, h2, h3 {
   font: var(--font-heading);
   font-weight: var(--weight-semibold);
   margin: 0 0 var(--space-md) 0;
 }
-
-/* Notes 2026-11-02: a ranked team's rank sits as a superscript before its name in the modal
-   title, with no "#". line-height 0 keeps the raised figure from opening the title's line box,
-   so a ranked title is exactly as tall as an unranked one (things stay put). */
 .title-rank {
   font-size: 0.6em;
   vertical-align: 0.7em;
   line-height: 0;
   margin-right: 0.12em;
 }
-
-/* ---------- Top bar ---------- */
-
-/* D-21: the top bar now holds only the site title -- the person search
-   moved into the toolbar's Announcers popover, and the chips/toggles/
-   summary moved into #selection-bar below the toolbar (see that section). */
 .site-header,
 #topbar {
   display: flex;
   align-items: baseline;
   min-height: 64px;
   padding: var(--space-md) var(--space-lg);
-  /* T3 "Frame + recede": no band; the 2px ink rule marks where the record starts. */
   background: transparent;
   border-bottom: 2px solid var(--ink);
 }
-
 .site-title {
   font: var(--font-display);
   color: var(--ink);
   text-decoration: none;
 }
-
 .header-links {
   display: flex;
   gap: var(--space-md);
   margin-left: auto;
 }
-
 .header-links a {
   font: var(--font-body);
   color: var(--muted);
   text-decoration: none;
 }
-
 .header-links a:hover,
 .header-links a:focus-visible {
   text-decoration: underline;
 }
-
-/* Theme toggle (Phase 17): icon-only button; theme-init.js reveals it and sets its label. */
-/* #topbar aligns on the text baseline, which leaves the 32px slot 4px above the centre line
-   of the header links beside it (measured at 1440: links 36px, icon 32px). The offset moves
-   only the icon; the phone rule resets it, since the links leave the header there. */
 #theme-slot {
   display: inline-block;
   width: 32px;
@@ -264,7 +212,6 @@ h1, h2, h3 {
   position: relative;
   top: 4px;
 }
-
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -279,44 +226,31 @@ h1, h2, h3 {
   cursor: pointer;
   position: relative;
 }
-
-/* Hidden until theme-init.js runs, but keeping its box: a slow first paint with an empty
-   slot would move the baseline-aligned header when the button appears. !important beats
-   the global [hidden] rule. */
 .theme-toggle[hidden] {
   display: inline-flex !important;
   visibility: hidden;
 }
-
 .theme-toggle:hover,
 .theme-toggle:active {
   background: var(--surface);
   color: var(--ink);
 }
-
 .theme-toggle:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
 .theme-icon {
   display: block;
 }
-
 .theme-icon-sun {
   display: none;
 }
-
 [data-theme="dark"] .theme-icon-moon {
   display: none;
 }
-
 [data-theme="dark"] .theme-icon-sun {
   display: block;
 }
-
-/* D-28: a flex column so #person-results (flex: 1 1 auto) can grow to fill
-   the popover/sheet section around it. */
 .search-field {
   position: relative;
   display: flex;
@@ -324,7 +258,6 @@ h1, h2, h3 {
   min-height: 0;
   flex: 1 1 auto;
 }
-
 .search-field input {
   font: var(--font-body);
   padding: var(--space-sm) var(--space-md);
@@ -334,15 +267,9 @@ h1, h2, h3 {
   color: var(--ink);
   width: 100%;
 }
-
 .search-field input:focus {
   border-color: var(--accent);
 }
-
-/* D-28: #person-results is an always-rendered Excel AutoFilter-style list,
-   laid out as a flex-column child of `.search-field`/`#filter-announcers`
-   (both flex columns, see "Filter popovers" below) so it grows to fill the
-   ~60vh popover instead of the old absolute-positioned ~1-row clip. */
 #person-results {
   list-style: none;
   margin: var(--space-sm) 0 0 0;
@@ -355,7 +282,6 @@ h1, h2, h3 {
   border: 1px solid var(--rule-strong);
   border-radius: 4px;
 }
-
 #conference-search,
 #school-search {
   font: var(--font-body);
@@ -366,18 +292,10 @@ h1, h2, h3 {
   color: var(--ink);
   width: 100%;
 }
-
 #conference-search:focus,
 #school-search:focus {
   border-color: var(--accent);
 }
-
-/* D-28: #person-results' options, as topbar.js builds them: `<li
-   role="option">` children of the `role="listbox"` list, each holding a
-   `.option-check` box plus `.option-name`/`.option-variant`/`.option-role`
-   spans. `aria-selected` now means *checked* (in `state.people`); the
-   arrow-key active row is a separate `.is-active` class (WR-07, WCAG
-   2.4.7). */
 [role="listbox"] > li[role="option"] {
   display: flex;
   align-items: center;
@@ -386,17 +304,14 @@ h1, h2, h3 {
   padding: var(--space-sm) var(--space-md);
   cursor: pointer;
 }
-
 [role="listbox"] > li[role="option"][aria-disabled="true"] {
   color: var(--muted);
   cursor: default;
 }
-
 [role="listbox"] > li[role="option"].is-active {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
-
 .option-check {
   display: inline-flex;
   align-items: center;
@@ -407,31 +322,20 @@ h1, h2, h3 {
   border: 1.5px solid var(--muted);
   border-radius: 2px;
 }
-
 li[role="option"][aria-selected="true"] .option-check {
   background: var(--accent);
   border-color: var(--accent);
 }
-
 li[role="option"][aria-selected="true"] .option-check::after {
   content: "✓" / "";
   color: var(--bg);
   font-size: 12px;
   line-height: 1;
 }
-
-/* ---------- Selection bar (D-21) ---------- */
-
-/* The selection band: a 32px row (chips, toggles, Clear all filters), 8px, then
-   a 24px summary box -- exactly 64px at 481px and up with zero to four picks.
-   The old viewport-tiered min-height reserve is gone (C2); the band is fixed by
-   its parts. `min-width: 0` lets its flex children shrink instead of forcing
-   the page wider. */
 #selection-bar {
   padding: 0 var(--space-lg);
   min-width: 0;
 }
-
 #chips {
   list-style: none;
   margin: 0;
@@ -442,7 +346,6 @@ li[role="option"][aria-selected="true"] .option-check::after {
   min-width: 0;
   max-width: 100%;
 }
-
 .chip {
   font: var(--font-body);
   display: inline-flex;
@@ -454,39 +357,27 @@ li[role="option"][aria-selected="true"] .option-check::after {
   border-radius: 999px;
   max-width: 100%;
 }
-
-/* The chip's name span (topbar.js's bare, unclassed `<span>` -- the only
-   other span a chip can hold is `.chip-glyph`, in compare mode) truncates
-   instead of forcing the chip -- and the whole row -- wider than the
-   viewport (D-21: "chips never run off the right edge"). */
 .chip > span:not(.chip-glyph) {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
-/* Phase 14 D-07: the Crews pick chip. Accent border, soft fill and accent text mark it as the
-   one pick that is not a person; the label keeps its width and the names truncate. */
 .chip-crew {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent);
 }
-
 .chip-crew > .chip-crew-label {
   flex: none;
   font-weight: 400;
 }
-
 .chip-crew > .chip-crew-names {
   min-width: 0;
   font-weight: 600;
 }
-
 .chip-crew .chip-remove {
   color: var(--accent);
 }
-
 .chip-remove {
   border: none;
   background: none;
@@ -494,21 +385,15 @@ li[role="option"][aria-selected="true"] .option-check::after {
   color: var(--ink);
   font: var(--font-body);
 }
-
 .toggle-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-sm);
 }
-
 .lbl-long {
   display: none;
 }
-
-/* 481px and up: the count line never wraps (C2). Chips truncate (64-160px, full name in title and
-   aria-label). The CFB and NFL chips take their look from the count line's rules; the MLB chips are
-   square like them. */
 @media (min-width: 481px) {
   #chips,
   #mlb-chips {
@@ -517,7 +402,6 @@ li[role="option"][aria-selected="true"] .option-check::after {
     min-width: 0;
     overflow: hidden;
   }
-
   #chips > .chip,
   #mlb-chips > .chip {
     box-sizing: border-box;
@@ -530,12 +414,10 @@ li[role="option"][aria-selected="true"] .option-check::after {
     border-radius: 3px;
     background: transparent;
   }
-
   #chips > .chip.chip-crew {
     min-width: 96px;
     max-width: 280px;
   }
-
   .mlb-selection-area .toggle {
     box-sizing: border-box;
     height: 28px;
@@ -543,19 +425,14 @@ li[role="option"][aria-selected="true"] .option-check::after {
     white-space: nowrap;
   }
 }
-
-/* Short labels everywhere (the phone strip uses them too); the count line switches to the long
-   names from 1280px while at most three people are picked (more picks make `data-short` true). */
 @media (min-width: 1280px) {
   #summary:not([data-short="true"]) .lbl-long {
     display: inline;
   }
-
   #summary:not([data-short="true"]) .lbl-short {
     display: none;
   }
 }
-
 .toggle {
   font: var(--font-body);
   padding: var(--space-sm) var(--space-md);
@@ -565,22 +442,11 @@ li[role="option"][aria-selected="true"] .option-check::after {
   color: var(--ink);
   cursor: pointer;
 }
-
-/* D-30: an unmistakable pressed state -- a filled accent background with
-   inverse (var(--bg)) text, at least 14:1 in both themes, plus the reserved
-   check slot below. `font-weight` stays unchanged so bolding the label text
-   never resizes the button (which would itself shift the row this fix is
-   meant to stop moving). */
 .toggle[aria-pressed="true"] {
   background: var(--accent);
   color: var(--bg);
   border-color: var(--accent);
 }
-
-/* D-30: a reserved check slot present in both pressed states (`::before` on
-   the bare `[aria-pressed]` attribute selector, matching `"true"` or
-   `"false"`) so the button's own width never changes when Compare/Called
-   together toggles -- only `visibility` flips. */
 .toggle[aria-pressed]::before {
   content: "✓" / "";
   display: inline-block;
@@ -588,22 +454,13 @@ li[role="option"][aria-selected="true"] .option-check::after {
   margin-right: var(--space-xs);
   visibility: hidden;
 }
-
 .toggle[aria-pressed="true"]::before {
   visibility: visible;
 }
-
 .toggle:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
-
-/* D-30: Clear selection is its own kind of control -- a dashed secondary
-   treatment, never the toggle's filled/outlined look and never Clear all
-   filters' `--ink` red, so the two "clear" actions read as distinct.
-   Dashed `--muted` on `--bg` clears 3:1 in both themes (about 7.5:1 light,
-   7.3:1 dark). The explicit `background`/`color` (D-25a) keeps dark mode
-   from ever falling back to the UA's own white button face. */
 #clear-selection {
   font: var(--font-body);
   padding: var(--space-sm) var(--space-md);
@@ -613,12 +470,10 @@ li[role="option"][aria-selected="true"] .option-check::after {
   border-radius: 4px;
   cursor: pointer;
 }
-
 #clear-selection::before {
   content: "×" / "";
   margin-right: var(--space-xs);
 }
-
 .chip-glyph {
   display: inline-block;
   flex: none;
@@ -626,39 +481,28 @@ li[role="option"][aria-selected="true"] .option-check::after {
   text-align: center;
   font-size: 12px;
 }
-
 .option-variant,
 .option-role {
   color: var(--muted);
 }
-
-/* Inside the summary box (D-03): transient text, never an extra row. */
 #compare-note {
   flex: none;
   font: var(--font-body);
   color: var(--muted);
   white-space: nowrap;
 }
-
 .helper,
 .caption {
   font: var(--font-body);
   color: var(--muted);
   margin: var(--space-xs) 0 0 0;
 }
-
 .summary-count {
   flex: none;
-  /* D-33: 20px title (was the 28px display size). */
   font: var(--font-heading);
   font-weight: var(--weight-semibold);
   white-space: nowrap;
 }
-
-/* The count line (Phase 26 Round 3): one fixed band, 32px, that holds the count and its detail
-   on the left and every selection action on the right, Clear all filters last. Nothing in it
-   changes the band's height, so no pick, chip or toggle moves anything below. Below 1104px the
-   actions drop to a second fixed 32px row (72px band). */
 #summary,
 #nfl-summary-band {
   display: flex;
@@ -671,7 +515,6 @@ li[role="option"][aria-selected="true"] .option-check::after {
   margin-top: 12px;
   overflow: visible;
 }
-
 #summary .sum-left,
 #nfl-summary-band .sum-left {
   display: flex;
@@ -681,7 +524,6 @@ li[role="option"][aria-selected="true"] .option-check::after {
   min-width: 0;
   height: 32px;
 }
-
 #summary .sum-right,
 #nfl-summary-band .sum-right {
   display: flex;
@@ -693,8 +535,6 @@ li[role="option"][aria-selected="true"] .option-check::after {
   min-width: 0;
   height: 32px;
 }
-
-/* Person chips and the crew chip: transparent, ruled, 3px radius (Round 3b). */
 #summary #chips,
 #nfl-summary-band #nfl-chips {
   flex: 0 1 auto;
@@ -702,13 +542,9 @@ li[role="option"][aria-selected="true"] .option-check::after {
   min-width: 0;
   overflow: hidden;
 }
-
-/* NFL has no compare mode, so the count line never repeats a picked name as a chip (the pick
-   already shows it, as on CFB). The chips stay in the DOM for the phone sheet's people strip. */
 #nfl-summary-band #nfl-chips {
   display: none;
 }
-
 #summary #chips > .chip,
 #nfl-summary-band #nfl-chips > .chip {
   box-sizing: border-box;
@@ -721,7 +557,6 @@ li[role="option"][aria-selected="true"] .option-check::after {
   border-radius: 3px;
   background: transparent;
 }
-
 #summary #chips > .chip.chip-crew,
 #nfl-summary-band #nfl-chips > .chip.chip-crew {
   min-width: 96px;
@@ -729,13 +564,11 @@ li[role="option"][aria-selected="true"] .option-check::after {
   border-color: var(--accent);
   background: var(--accent-soft);
 }
-
 #summary .toggle-group,
 #nfl-summary-band .toggle-group {
   flex-wrap: nowrap;
   flex: none;
 }
-
 #summary .toggle,
 #summary #clear-selection,
 #nfl-summary-band .toggle,
@@ -745,13 +578,11 @@ li[role="option"][aria-selected="true"] .option-check::after {
   padding: 0 12px;
   white-space: nowrap;
 }
-
 #summary .clear-all,
 #nfl-summary-band .clear-all {
   margin-left: 0;
   flex: none;
 }
-
 @media not all and (min-width: 1104px) {
   #summary,
   #nfl-summary-band {
@@ -761,17 +592,12 @@ li[role="option"][aria-selected="true"] .option-check::after {
     row-gap: var(--space-sm);
     height: 72px;
   }
-
   #summary .sum-right,
   #nfl-summary-band .sum-right {
     justify-self: end;
     max-width: 100%;
   }
 }
-
-/* The detail stays one line and ends in an ellipsis when it does not fit
-   (the full text is in its title), so the band's reserved height holds on a
-   phone in any font: unrated games (04.13) widen a person's network list. */
 #summary-detail {
   flex: 1 1 0;
   min-width: 0;
@@ -780,9 +606,6 @@ li[role="option"][aria-selected="true"] .option-check::after {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
-/* `#filters-button`'s visibility comes from `.mobile-only` below; this rule
-   is only its shape. Accent once anything differs from a clean load. */
 #filters-button {
   font: var(--font-body);
   box-sizing: border-box;
@@ -794,7 +617,6 @@ li[role="option"][aria-selected="true"] .option-check::after {
   color: var(--ink);
   cursor: pointer;
 }
-
 #filters-button.is-changed,
 #nfl-filters-button.is-changed {
   border-color: var(--accent);
@@ -802,9 +624,6 @@ li[role="option"][aria-selected="true"] .option-check::after {
   color: var(--accent);
   font-weight: var(--weight-semibold);
 }
-
-/* One accent chip per changed control (phone only; the list is hidden at
-   desktop widths by `.mobile-only` and while nothing differs). */
 .filter-chips {
   list-style: none;
   margin: 0;
@@ -815,24 +634,18 @@ li[role="option"][aria-selected="true"] .option-check::after {
   min-width: 0;
   max-width: 100%;
 }
-
 @media (max-width: 480px) {
   .mobile-only.filter-chips:not([hidden]) {
     display: flex;
   }
-
-  /* The NFL sheet carries its own Clear all filters, as the CFB one does. */
   #nfl-clear-filters {
     display: none;
   }
 }
-
-/* A long label (a crew pick) must truncate inside the row, not widen the page. */
 .filter-chips > li {
   min-width: 0;
   max-width: 100%;
 }
-
 .filter-chip {
   font: var(--font-body);
   height: 40px;
@@ -847,14 +660,9 @@ li[role="option"][aria-selected="true"] .option-check::after {
   text-overflow: ellipsis;
   white-space: pre;
 }
-
 .filter-chip b {
   font-weight: var(--weight-semibold);
 }
-
-/* The CFB and NFL phone panels' changed-filter chips (Round 3 phone fix): one fixed strip between the
-   sheet header and body, always 60px (44px chips, or the muted note), scrolling sideways, so a
-   pick never moves the sections below. Each chip is as wide as its text, up to the strip. */
 #filter-chips,
 #nfl-filter-chips {
   display: flex;
@@ -869,14 +677,12 @@ li[role="option"][aria-selected="true"] .option-check::after {
   scrollbar-width: none;
   border-bottom: 1px solid var(--rule);
 }
-
 #filter-chips > li,
 #nfl-filter-chips > li {
   flex: none;
   min-width: 0;
   max-width: 100%;
 }
-
 #filter-chips .filter-chip,
 #nfl-filter-chips .filter-chip {
   display: block;
@@ -885,7 +691,6 @@ li[role="option"][aria-selected="true"] .option-check::after {
   max-width: 100%;
   border-radius: 3px;
 }
-
 #filter-chips .chip-text,
 #nfl-filter-chips .chip-text {
   display: block;
@@ -893,14 +698,11 @@ li[role="option"][aria-selected="true"] .option-check::after {
   text-overflow: ellipsis;
   white-space: pre;
 }
-
 .chip-none {
   font: var(--font-body);
   color: var(--muted);
   white-space: nowrap;
 }
-
-/* A changed section's pick, in the accent beside its heading (phone panel only). */
 .section-pick {
   font: var(--font-body);
   font-weight: var(--weight-semibold);
@@ -912,19 +714,15 @@ li[role="option"][aria-selected="true"] .option-check::after {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 .filter-popover .section-pick {
   display: none;
 }
-
 .sheet-body .section-head {
   justify-content: flex-start;
 }
-
 .sheet-body .section-head .group-reset {
   margin-left: auto;
 }
-
 .sheet-group-label {
   font: var(--font-body);
   font-weight: var(--weight-semibold);
@@ -933,13 +731,9 @@ li[role="option"][aria-selected="true"] .option-check::after {
   padding-bottom: var(--space-xs);
   border-bottom: 2px solid var(--ink);
 }
-
 .sheet-group-label:first-child {
   margin-top: var(--space-xs);
 }
-
-/* Compare people, Called together and Clear selection, under the Announcers heading: chips
-   (44px), 8px, the three buttons (44px), 16px -- 112px whether or not anyone is picked. */
 .people-strip {
   box-sizing: border-box;
   display: flex;
@@ -948,7 +742,6 @@ li[role="option"][aria-selected="true"] .option-check::after {
   height: 112px;
   padding-bottom: var(--space-md);
 }
-
 .people-strip #chips,
 .people-strip #nfl-chips {
   display: flex;
@@ -961,7 +754,6 @@ li[role="option"][aria-selected="true"] .option-check::after {
   overflow-y: hidden;
   scrollbar-width: none;
 }
-
 .people-strip #chips > .chip,
 .people-strip #nfl-chips > .chip {
   box-sizing: border-box;
@@ -973,13 +765,11 @@ li[role="option"][aria-selected="true"] .option-check::after {
   border-radius: 3px;
   background: transparent;
 }
-
 .people-strip #chips > .chip.chip-crew,
 .people-strip #nfl-chips > .chip.chip-crew {
   border-color: var(--accent);
   background: var(--accent-soft);
 }
-
 .people-strip .toggle-group {
   display: flex;
   flex-wrap: nowrap;
@@ -987,7 +777,6 @@ li[role="option"][aria-selected="true"] .option-check::after {
   height: 44px;
   flex: none;
 }
-
 .people-strip .toggle-group > button {
   box-sizing: border-box;
   flex: 1 1 0;
@@ -996,56 +785,38 @@ li[role="option"][aria-selected="true"] .option-check::after {
   padding: 0 4px;
   white-space: nowrap;
 }
-
 .people-strip #clear-selection,
 .people-strip #nfl-clear-selection {
   padding: 0 4px;
 }
-
 .people-strip #nfl-clear-selection {
   box-sizing: border-box;
   flex: none;
   height: 44px;
 }
-
-/* With nothing to clear the button stays in its row, dimmed, so the strip never shows a blank band. */
 .people-strip #nfl-clear-selection[hidden] {
   display: block;
   opacity: 0.5;
   pointer-events: none;
 }
-
 .people-strip #clear-selection:disabled,
 .people-strip #nfl-clear-selection:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
-
 .desktop-only {
 }
-
 .mobile-only {
   display: none;
 }
-
 @media (max-width: 480px) {
   .desktop-only {
     display: none;
   }
-
   .mobile-only {
     display: inline-block;
   }
 }
-
-/* ---------- Layout grid ---------- */
-
-/* The chart page only (`<body class="app">` in index.html). methodology.html
-   and coverage.html share this stylesheet but have none of the grid-area ids,
-   so a bare `body` grid auto-placed their header/main/footer into the
-   toolbar row (WR-05); they keep normal block flow instead. Single-column
-   base at every width: the detail view is a modal dialog (see "Detail modal"
-   below), never a grid column, so opening it cannot change the layout. */
 body.app {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1056,46 +827,22 @@ body.app {
     "main"
     "table"
     "footer";
-  /* D-25: no row/column gap here -- every block below (the selection bar,
-     the chart area, the table) pads its own content instead, so nothing
-     leaves a second, unstyled band on top of that padding (the reported
-     "empty vertical space between the toolbar and the plot"). This also
-     removes the permanent column gap that used to sit beside the closed
-     detail-panel column (removed; the detail view is a modal). */
   gap: 0;
 }
-
 #topbar { grid-area: topbar; }
 #toolbar { grid-area: toolbar; }
 #selection-bar { grid-area: selection; }
 #chart-area { grid-area: main; }
 #matched-games { grid-area: table; }
 #site-footer { grid-area: footer; }
-
 #chart-area {
-  /* D-25: side gutters (>=16px) plus a small top pad -- the selection bar
-     above already supplies its own vertical space, so this no longer needs
-     the old `--space-xl` top pad to avoid crowding the toolbar. */
   padding: var(--space-md) var(--space-lg) 0;
-  /* Regression (2026-09-27): `#chart-area` must stay in normal flow, never
-     a floating/pinned position -- making it sticky alongside the old left
-     filter column (11ac9b5) pinned it over the "Matched games" table once
-     the *page* itself was scrolled far enough, since a floating box keeps
-     tracking the viewport top for as long as its own grid row is in the
-     scrollport, and the chart's row is taller than the viewport on most
-     screens (D-05, SITE-20). */
   position: static;
 }
-
-/* Grid items default to min-width: auto, so the Plotly SVG's own width would
-   size its track and push the page wider than a phone screen. */
 #chart-area,
 #matched-games {
   min-width: 0;
 }
-
-/* ---------- Toolbar ---------- */
-
 #toolbar,
 #nfl-toolbar {
   display: flex;
@@ -1107,13 +854,7 @@ body.app {
   padding: var(--space-sm) var(--space-lg);
   background: transparent;
   border-bottom: 1px solid var(--rule);
-  /* Never sticky or fixed -- scrolls with the page like any other block
-     (D-02). */
 }
-
-/* SHELL-03 control anatomy: 32px, 12px side padding, 1px rule, 3px radius. The
-   label (14px 400) and the value (muted, hidden at default) sit on one line
-   and truncate with an ellipsis; the 6px caret is a pair of borders. */
 .filter-trigger {
   font: var(--font-body);
   display: inline-flex;
@@ -1124,19 +865,12 @@ body.app {
   border: 1px solid var(--rule-strong);
   border-radius: 3px;
   background: var(--bg);
-  /* Regression: form controls don't inherit `color` from an ancestor like
-     `body` -- the UA stylesheet sets an explicit color for `<button>`
-     itself, which wins over inheritance. */
   color: var(--ink);
   cursor: pointer;
   max-width: 320px;
   overflow: hidden;
   white-space: nowrap;
 }
-
-/* Label and value are inline spans in one block, so the whole summary reads as
-   one line of text and ellipsises at the cell's edge. `pre` keeps the
-   separator a value starts with (": ", " · ", " "). */
 .filter-trigger .filter-text {
   flex: 1 1 auto;
   min-width: 0;
@@ -1145,11 +879,9 @@ body.app {
   white-space: pre;
   text-align: left;
 }
-
 .filter-trigger .filter-value {
   color: var(--muted);
 }
-
 .filter-trigger::after {
   content: "";
   flex: none;
@@ -1161,63 +893,45 @@ body.app {
   border-bottom: 1.5px solid currentColor;
   transform: rotate(45deg);
 }
-
 .filter-trigger:hover {
   background: var(--surface);
 }
-
-/* A control that differs from a clean load (changedControls in filters.js):
-   border, label and caret in the accent, soft fill, label 600, value 400. */
 @media (max-width: 480px) {
-  /* `.filter-trigger` sets a display above, so the phone rule must outrank it. */
   .filter-trigger.desktop-only {
     display: none;
   }
 }
-
 .filter-trigger.is-changed {
   border-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent);
 }
-
 .filter-trigger.is-changed:hover {
   background: var(--accent-soft-hover);
 }
-
 .filter-trigger.is-changed .filter-label {
   font-weight: var(--weight-semibold);
 }
-
 .filter-trigger.is-changed .filter-value {
   font-weight: 400;
   color: var(--accent);
 }
-
 .filter-trigger[aria-expanded="true"] {
   border-color: var(--accent);
 }
-
-/* A control the current view does not use (NFL This weekend: Seasons, Category): muted, still
-   focusable, and it does not open (filters.js). */
 .filter-trigger[aria-disabled="true"] {
   color: var(--muted);
   border-color: var(--rule);
   background: transparent;
   cursor: default;
 }
-
 .nfl-unused-note {
   margin: 0 0 8px;
   color: var(--muted);
 }
-
 .nfl-filter-section.is-unused > :not(.nfl-unused-note) {
   opacity: 0.45;
 }
-
-/* Clear all filters: the right end of the always-rendered 32px selection row
-   (C1), never in the filter bar. Not accent, not red: `--ink` outline. */
 .clear-all {
   font: var(--font-body);
   font-weight: var(--weight-semibold);
@@ -1232,13 +946,6 @@ body.app {
   cursor: pointer;
   white-space: nowrap;
 }
-
-/* ---------- Filter bar: the ledger (CFB and NFL) (Phase 26, Round 3b) ----------
-   Ten boxless label-over-value entries in three groups (Broadcast, Matchup, Calendar), split
-   by the tables' 1px column-group rule. Layout depends only on the viewport width: one row
-   from 1280px (fixed 40/30/30% groups, an 82px bar), two rows to 767px, three to 481px; no
-   control's value ever moves a rule, an entry or the bar's bottom. Phone (480px and under)
-   keeps the Filters button; the groups are not shown there. */
 @media (min-width: 481px) {
   :is(#toolbar, #nfl-toolbar) {
     display: flex;
@@ -1248,7 +955,6 @@ body.app {
     min-height: 0;
     padding: 8px var(--space-lg) 10px;
   }
-
   :is(#toolbar, #nfl-toolbar) .fgroup {
     display: flex;
     flex-direction: column;
@@ -1259,36 +965,29 @@ body.app {
     padding: 8px 0 0;
     border-top: 1px solid var(--rule);
   }
-
   :is(#toolbar, #nfl-toolbar) .fgroup[data-g="broadcast"] {
     padding-top: 0;
     border-top: 0;
   }
-
   :is(#toolbar, #nfl-toolbar) .fgroup-label {
     font: var(--font-caption);
     line-height: 17px;
     color: var(--ink);
   }
-
   :is(#toolbar, #nfl-toolbar) .fgroup-row {
     display: flex;
     gap: 16px;
     min-width: 0;
   }
-
   :is(#toolbar, #nfl-toolbar) .fgroup-row .filter-trigger {
     flex: 1 1 0;
     width: auto;
     min-width: 0;
     max-width: none;
   }
-
   :is(#toolbar, #nfl-toolbar) .fgroup-row #trigger-announcers {
     flex-grow: 1.7;
   }
-
-  /* Two rows: Broadcast takes a row, Matchup and Calendar share the next one. */
   @media (min-width: 768px) {
     :is(#toolbar, #nfl-toolbar) .fgroup[data-g="matchup"],
     :is(#toolbar, #nfl-toolbar) .fgroup[data-g="calendar"] {
@@ -1296,41 +995,32 @@ body.app {
       border-top: 0;
       padding-top: 0;
     }
-
     :is(#toolbar, #nfl-toolbar) .fgroup[data-g="matchup"] {
       padding-right: 20px;
     }
-
     :is(#toolbar, #nfl-toolbar) .fgroup[data-g="calendar"] {
       padding-left: 20px;
       border-left: 1px solid var(--rule);
     }
   }
-
-  /* One row: fixed 40/30/30% groups with 20px each side of a rule. */
   @media (min-width: 1280px) {
     :is(#toolbar, #nfl-toolbar) {
       flex-wrap: nowrap;
     }
-
     :is(#toolbar, #nfl-toolbar) .fgroup[data-g="broadcast"] {
       flex: 0 0 40%;
       padding-right: 20px;
     }
-
     :is(#toolbar, #nfl-toolbar) .fgroup[data-g="matchup"] {
       flex: 0 0 30%;
       padding-left: 20px;
       padding-right: 20px;
       border-left: 1px solid var(--rule);
     }
-
     :is(#toolbar, #nfl-toolbar) .fgroup[data-g="calendar"] {
       flex: 0 0 30%;
     }
   }
-
-  /* An entry: a small label over its value on a ruled line. */
   :is(#toolbar, #nfl-toolbar) .fgroup-row .filter-trigger {
     height: 44px;
     padding: 0 0 5px;
@@ -1341,12 +1031,10 @@ body.app {
     align-items: flex-end;
     line-height: 1.25;
   }
-
   :is(#toolbar, #nfl-toolbar) .fgroup-row .filter-trigger:hover {
     background: transparent;
     border-bottom-color: var(--ink);
   }
-
   :is(#toolbar, #nfl-toolbar) .fgroup-row .filter-trigger .filter-text {
     display: flex;
     flex-direction: column;
@@ -1355,7 +1043,6 @@ body.app {
     margin-right: 8px;
     white-space: normal;
   }
-
   :is(#toolbar, #nfl-toolbar) .fgroup-row .filter-trigger .filter-label,
   :is(#toolbar, #nfl-toolbar) .fgroup-row .filter-trigger .filter-value {
     display: block;
@@ -1364,57 +1051,43 @@ body.app {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-
   :is(#toolbar, #nfl-toolbar) .fgroup-row .filter-trigger .filter-label {
     font: var(--font-caption);
     line-height: 1.25;
     color: var(--muted);
   }
-
   :is(#toolbar, #nfl-toolbar) .fgroup-row .filter-trigger .filter-value {
     color: var(--ink);
   }
-
   :is(#toolbar, #nfl-toolbar) .fgroup-row .filter-trigger::after {
     width: 5px;
     height: 5px;
-    /* `auto` pins the caret to the entry's right edge before the entry's text is rendered,
-       so it never jumps when the labels are written (font-swap layout-shift guard). */
     margin: 0 4px 6px auto;
     border-right-color: var(--muted);
     border-bottom-color: var(--muted);
   }
-
-  /* Changed: the pick itself in the accent, a 2px accent line, no fill. The box stays 44px. */
   :is(#toolbar, #nfl-toolbar) .fgroup-row .filter-trigger.is-changed {
     background: transparent;
     border-bottom: 2px solid var(--accent);
     padding-bottom: 4px;
     color: var(--accent);
   }
-
   :is(#toolbar, #nfl-toolbar) .fgroup-row .filter-trigger.is-changed .filter-label {
     font-weight: 400;
     color: var(--accent);
   }
-
   :is(#toolbar, #nfl-toolbar) .fgroup-row .filter-trigger.is-changed .filter-value {
     font-weight: var(--weight-semibold);
     color: var(--accent);
   }
-
   :is(#toolbar, #nfl-toolbar) .fgroup-row .filter-trigger.is-changed::after {
     border-right-color: var(--accent);
     border-bottom-color: var(--accent);
   }
-
-  /* Open: a 2px ink line (accent means changed only). */
   :is(#toolbar, #nfl-toolbar) .fgroup-row .filter-trigger[aria-expanded="true"] {
     border-bottom: 2px solid var(--ink);
     padding-bottom: 4px;
   }
-
-  /* Greyed (This weekend): label, value, caret and line all quiet; it does not open. */
   :is(#toolbar, #nfl-toolbar) .fgroup-row .filter-trigger[aria-disabled="true"],
   :is(#toolbar, #nfl-toolbar) .fgroup-row .filter-trigger[aria-disabled="true"].is-changed {
     border-bottom: 1px solid var(--rule);
@@ -1422,107 +1095,79 @@ body.app {
     color: var(--disabled);
     cursor: not-allowed;
   }
-
   :is(#toolbar, #nfl-toolbar) .fgroup-row .filter-trigger[aria-disabled="true"] .filter-label,
   :is(#toolbar, #nfl-toolbar) .fgroup-row .filter-trigger[aria-disabled="true"] .filter-value {
     font-weight: 400;
     color: var(--disabled);
   }
-
   :is(#toolbar, #nfl-toolbar) .fgroup-row .filter-trigger[aria-disabled="true"]::after {
     border-right-color: var(--disabled);
     border-bottom-color: var(--disabled);
   }
 }
-
 @media (max-width: 480px) {
   :is(#toolbar, #nfl-toolbar) .fgroup {
     display: none;
   }
 }
-
-/* The NFL bar is the same ledger with its own fixed widths: 148px entries (Announcers 250px),
-   groups left-aligned and split by the same 1px rule. One row from 1200px (six entries need
-   1166px), Broadcast on its own row from 768px, one group per row below. Widths depend on the
-   viewport only. */
 @media (min-width: 481px) {
   #nfl-toolbar .fgroup-row .filter-trigger {
     flex: 0 0 148px;
     width: 148px;
   }
-
   #nfl-toolbar .fgroup-row #nfl-trigger-announcers {
     flex-basis: 250px;
     width: 250px;
   }
-
   @media (min-width: 768px) {
     #nfl-toolbar .fgroup[data-g="broadcast"] {
       flex: 0 0 100%;
       padding-right: 0;
     }
-
     #nfl-toolbar .fgroup[data-g="matchup"],
     #nfl-toolbar .fgroup[data-g="calendar"] {
       flex: 0 0 auto;
       padding-top: 0;
       border-top: 0;
     }
-
     #nfl-toolbar .fgroup[data-g="matchup"] {
       padding-left: 0;
       padding-right: 16px;
       border-left: 0;
     }
-
     #nfl-toolbar .fgroup[data-g="calendar"] {
       padding-left: 16px;
       padding-right: 0;
       border-left: 1px solid var(--rule);
     }
   }
-
   @media (min-width: 1200px) {
     #nfl-toolbar {
       flex-wrap: nowrap;
     }
-
     #nfl-toolbar .fgroup[data-g="broadcast"] {
       flex: 0 0 auto;
       padding-right: 16px;
     }
-
     #nfl-toolbar .fgroup[data-g="matchup"] {
       padding-left: 16px;
       border-left: 1px solid var(--rule);
     }
   }
 }
-
-/* Nothing changed: muted text and a quiet rule, still focusable (aria-disabled). */
 .clear-all[aria-disabled="true"],
 .nfl-filters-sheet .nfl-sheet-clear[aria-disabled="true"] {
   color: var(--muted);
   border-color: var(--rule-strong);
   cursor: default;
 }
-
 .clear-all:focus-visible,
 .filter-trigger:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
-/* ---------- Filter popovers ---------- */
-
 .filter-popover {
   position: fixed;
-  /* Overrides the UA default `[popover]` style (`inset: 0`, which would
-     otherwise stretch the popover to fill the viewport) -- positioned
-     explicitly every time it opens, via filters.js's `positionPopover` called
-     from `beforetoggle` (sync + rAF refine, so the first painted frame is
-     already anchored) (Pitfall 2: a `[popover]` element is promoted to the top layer, so its
-     original position in the grid/flow is irrelevant to where it renders). */
   inset: auto;
   margin: 0;
   width: max-content;
@@ -1536,10 +1181,6 @@ body.app {
   border: 1px solid var(--rule);
   border-radius: 8px;
 }
-
-/* A4: every filter section's header row -- the title with a per-group Reset at
-   the right. Carries the heading's old bottom margin; `flex: none` keeps it from
-   shrinking inside the Announcers flex column. */
 .section-head {
   display: flex;
   align-items: baseline;
@@ -1548,15 +1189,9 @@ body.app {
   margin: 0 0 var(--space-sm) 0;
   flex: none;
 }
-
 .section-head h3 {
   margin: 0;
 }
-
-/* Reset is a plain <button>, never a <label>, so the label rules below don't
-   touch it. Dimmed by color (--muted), not opacity, to stay AA-legible;
-   aria-disabled (not disabled) keeps it focusable. The 2px outline + 2px
-   offset fit inside the popover's 16px padding, so no ancestor clips it. */
 .group-reset {
   font: var(--font-body);
   background: transparent;
@@ -1566,25 +1201,14 @@ body.app {
   cursor: pointer;
   color: var(--ink);
 }
-
 .group-reset[aria-disabled="true"] {
   color: var(--muted);
   cursor: default;
 }
-
 .group-reset:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
-/* D-28: #pop-announcers is a tall flex column (~60vh) so its list can fill
-   it, instead of the shared `.filter-popover` max-height clip other
-   (short-content) popovers use. Gated on `:popover-open` (like
-   `.filters-sheet:popover-open` below): an unconditional `display: flex`
-   here would out-specificity the UA stylesheet's `[popover]:not(:popover-
-   open) { display: none }` rule (an id selector beats it regardless of
-   source order), leaving the popover always rendered and blocking clicks
-   even while "closed". */
 #pop-announcers:popover-open {
   height: 60vh;
   max-height: 60vh;
@@ -1592,45 +1216,34 @@ body.app {
   flex-direction: column;
   overflow: hidden;
 }
-
-/* D-32: wide enough that "Play-by-play" stays on one line; the max-width
-   override is needed because .filter-popover caps at 360px. */
 #pop-announcers {
   width: min(440px, calc(100vw - 16px));
   max-width: min(440px, calc(100vw - 16px));
 }
-
-/* D-32: the list never scrolls sideways; long names wrap in their own column. */
 #person-results {
   overflow-x: hidden;
 }
-
 #person-results .option-name,
 #person-results .option-variant {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-
 #person-results .option-name {
   flex: 1 1 auto;
 }
-
 #person-results .option-role,
 #person-results .option-count {
   flex: none;
 }
-
 #person-results .option-role {
   white-space: nowrap;
 }
-
 #filter-announcers {
   display: flex;
   flex-direction: column;
   min-height: 0;
   flex: 1 1 auto;
 }
-
 .filter-popover label,
 .sheet-body label {
   font: var(--font-body);
@@ -1639,7 +1252,6 @@ body.app {
   gap: var(--space-xs);
   margin-bottom: var(--space-sm);
 }
-
 .check-row {
   display: flex;
   align-items: center;
@@ -1647,7 +1259,6 @@ body.app {
   padding: 4px 0;
   margin-bottom: 0;
 }
-
 #school-chips {
   list-style: none;
   margin: var(--space-sm) 0 0 0;
@@ -1656,9 +1267,6 @@ body.app {
   flex-wrap: wrap;
   gap: var(--space-sm);
 }
-
-/* ---------- Mobile filters bottom sheet ---------- */
-
 .filters-sheet:popover-open {
   position: fixed;
   inset: 0;
@@ -1673,43 +1281,34 @@ body.app {
   padding: 0;
   border: none;
 }
-
 .sheet-header,
 .sheet-footer {
   flex: none;
   padding: var(--space-md);
   background: var(--surface);
 }
-
 .sheet-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid var(--rule);
 }
-
 .sheet-body {
   flex: 1;
   overflow-y: auto;
   padding: var(--space-md);
 }
-
 .sheet-body section {
   padding-bottom: var(--space-lg);
   margin-bottom: var(--space-lg);
   border-bottom: 1px solid var(--rule);
 }
-
-/* D-28: inside the phone Filters sheet, cap the announcer list's own height
-   so the sheet's other sections stay reachable below it. */
 .sheet-body #person-results {
   max-height: 50vh;
 }
-
 .sheet-footer {
   border-top: 1px solid var(--rule);
 }
-
 .sheet-footer #filters-show-results {
   display: block;
   width: 100%;
@@ -1721,30 +1320,13 @@ body.app {
   color: var(--bg);
   cursor: pointer;
 }
-
-/* ---------- Filter sections (network checklist/family-group) ---------- */
-
-/* Every checkbox now lives inside a filter popover or the mobile sheet --
-   scoped globally rather than to the since-removed left filter column's
-   body wrapper. */
 input[type="checkbox"] {
   accent-color: var(--accent);
-  /* Resets the browser's own UA margin around checkboxes (e.g. Chromium's
-     default ~3px top/bottom), which -- inside a `display: flex` label --
-     doesn't collapse with anything and was inflating every filter row's
-     height beyond its intended compact spacing (SITE-18's mobile tap-target
-     rule below restores height there via `min-height`, not margin). */
   margin: 0;
 }
-
-/* ---------- Game popover (04.9 D-02, D-06) ---------- */
-
 #pop-game {
   min-width: 280px;
 }
-
-/* The head and search box stay put while the list scrolls; the negative offsets cancel the
-   popover's own padding so no row shows above them. */
 .game-sticky {
   position: sticky;
   top: calc(-1 * var(--space-md));
@@ -1754,24 +1336,20 @@ input[type="checkbox"] {
   padding: var(--space-md) var(--space-md) var(--space-sm);
   border-bottom: 1px solid var(--rule);
 }
-
 .sheet-body .game-sticky {
   position: static;
   margin: 0;
   padding: 0 0 var(--space-sm);
   border-bottom: none;
 }
-
 .game-sticky .section-head {
   margin-bottom: var(--space-sm);
 }
-
 #game-search {
   width: 100%;
   height: 40px;
   box-sizing: border-box;
 }
-
 .game-section-head {
   display: flex;
   align-items: center;
@@ -1788,23 +1366,17 @@ input[type="checkbox"] {
   text-align: left;
   cursor: pointer;
 }
-
-/* Touch browsers keep :hover after a tap, which would read as a state (04.10 IN-04). */
 @media (hover: hover) {
   .game-section-head:hover {
     background: var(--surface);
   }
 }
-
 .game-caret {
   flex: none;
 }
-
 .game-section-head[aria-expanded="false"] .game-caret {
   transform: rotate(-90deg);
 }
-
-/* Networks rollup (04.16 D-10..D-13): caret and same-width spacer at the left of a family row. */
 .family-caret {
   flex: none;
   width: 28px;
@@ -1818,27 +1390,22 @@ input[type="checkbox"] {
   color: var(--muted);
   cursor: pointer;
 }
-
 @media (hover: hover) {
   .family-caret:hover {
     color: var(--ink);
   }
 }
-
 .family-caret:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
 .family-caret[aria-expanded="false"] .game-caret {
   transform: rotate(-90deg);
 }
-
 .family-caret-spacer {
   flex: none;
   width: 28px;
 }
-
 .family-on-hint {
   flex: none;
   font-size: 14px;
@@ -1847,83 +1414,62 @@ input[type="checkbox"] {
   margin-left: var(--space-sm);
   white-space: nowrap;
 }
-
 .family-on-hint[hidden] {
   display: none;
 }
-
-/* Narrow phones (360px): the hint wraps under the family name instead of widening the row. */
 @media (max-width: 374px) {
   .family-item > .check-row {
     flex-wrap: wrap;
   }
-
   .family-on-hint {
     order: 5;
     flex-basis: calc(100% - 21px);
     margin-left: 21px;
   }
 }
-
-/* Top alignment (04.16 sign-off): a family or channel row is one first-line box --row-h
-   tall (a 44px target on touch). The caret, checkbox, name, count and Only button all sit
-   in that box, so when the hint wraps below, nothing drifts to the middle of the row. */
 .family-group {
   --row-h: 19.6px;
   --caret-w: 28px;
 }
-
 .family-group .check-item {
   align-items: flex-start;
 }
-
 .family-group .check-row {
   align-content: flex-start;
 }
-
 .family-group .family-caret,
 .family-group .family-caret-spacer,
 .family-group .only-btn {
   align-self: flex-start;
   height: var(--row-h);
 }
-
 .family-group .option-name,
 .family-group .option-count {
   line-height: var(--row-h);
 }
-
-/* Channel rows start under the family name: past the caret slot, the family checkbox (13px)
-   and the two 4px gaps. */
 .family-group .network-list {
   padding-left: calc(var(--caret-w) + 13px + 2 * var(--space-xs));
 }
-
 .family-item .option-name {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
 .network-list[hidden] {
   display: none;
 }
-
 .game-picked-hint {
   margin-left: auto;
   font-weight: 400;
   color: var(--muted);
 }
-
 #game-options [role="group"]:first-child .game-section-head {
   padding-top: var(--space-sm);
 }
-
 #game-options [role="radio"] {
   min-height: 32px;
   gap: var(--space-md);
 }
-
 .game-label {
   flex: 1;
   min-width: 0;
@@ -1931,7 +1477,6 @@ input[type="checkbox"] {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 .game-ny6 {
   border-top: 1px solid var(--game-playoff);
   border-bottom: 1px solid var(--game-playoff);
@@ -1940,12 +1485,10 @@ input[type="checkbox"] {
   padding: 0 0 var(--space-xs);
   margin-bottom: var(--space-xs);
 }
-
 [data-theme="dark"] .game-ny6 {
   background: #28281C;
   background: color-mix(in srgb, var(--game-playoff) 8%, transparent);
 }
-
 .game-ny6-label {
   font: var(--font-body);
   font-weight: 400;
@@ -1954,42 +1497,30 @@ input[type="checkbox"] {
   color: var(--game-playoff-text);
   padding: var(--space-xs) 0 0 var(--space-sm);
 }
-
 .radio-list [hidden],
 #game-options [role="group"][hidden] {
   display: none;
 }
-
-/* ---------- Faceted options (D-08..D-15) ---------- */
-
 .check-item {
   display: flex;
   align-items: center;
   gap: var(--space-xs);
-  /* The row spacing lives on the row, not on its label (D-29): a label margin sits inside
-     the centered flex box and pushed the label 4px above the Only button. */
   margin-bottom: var(--space-sm);
 }
-
 .filter-popover .check-item > .check-row,
 .sheet-body .check-item > .check-row {
   margin-bottom: 0;
 }
-
-/* Channel rows get their spacing from the <li>. */
 .network-list .check-item {
   margin-bottom: 0;
 }
-
 .family-item > .check-row,
 :is(#filter-networks, .nfl-filter-networks) .check-row {
   padding: 0;
 }
-
 .check-item[hidden] {
   display: none;
 }
-
 .check-item > .check-row {
   flex: 1 1 auto;
   min-width: 0;
@@ -1997,7 +1528,6 @@ input[type="checkbox"] {
   align-items: center;
   gap: var(--space-xs);
 }
-
 .option-count {
   margin-left: auto;
   min-width: 5ch;
@@ -2005,21 +1535,15 @@ input[type="checkbox"] {
   font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
-
-/* Greyed (count 0): color only, so the checkbox keeps its accent and stays clickable. */
 .is-zero,
 .is-zero .option-count {
   color: var(--disabled);
 }
-
-/* ---------- Bowls/Playoffs radio list (D-35) ---------- */
-
 .radio-list {
   display: flex;
   flex-direction: column;
   margin: 0;
 }
-
 .radio-list button:not(.game-section-head) {
   display: flex;
   align-items: center;
@@ -2033,7 +1557,6 @@ input[type="checkbox"] {
   text-align: left;
   cursor: pointer;
 }
-
 .radio-list button:not(.game-section-head)::before {
   content: "";
   flex: none;
@@ -2042,27 +1565,20 @@ input[type="checkbox"] {
   border: 1.5px solid var(--muted);
   border-radius: 50%;
 }
-
 .radio-list button:not(.game-section-head)[aria-checked="true"]::before {
   border-color: var(--accent);
   background: var(--accent);
   box-shadow: inset 0 0 0 3px var(--bg);
 }
-
 .radio-list .option-count {
   margin-left: auto;
   min-width: 5ch;
   text-align: right;
 }
-
-/* ---------- Only shortcut (SITE-31, D-23..D-27) ---------- */
-
-/* Never display:none / visibility:hidden: the button must stay in the Tab order while unseen. */
 .only-btn {
   flex: none;
   background: none;
   border: 0;
-  /* One fixed box holds "Only" and "All" so a row's count never shifts (D-31). */
   width: 3.25em;
   box-sizing: border-box;
   text-align: center;
@@ -2074,30 +1590,21 @@ input[type="checkbox"] {
   cursor: pointer;
   opacity: 0;
 }
-
-/* D-30: :has(:focus-visible), not :focus-within, so a mouse click (or a popover opening
-   on a mouse click) does not pin the button; keyboard focus still shows it. */
 .check-item:hover .only-btn,
 .check-item:has(:focus-visible) .only-btn {
   opacity: 1;
 }
-
 .only-btn:hover {
   color: var(--ink);
 }
-
 .only-btn:focus-visible {
   opacity: 1;
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
 .only-btn[hidden] {
   display: none;
 }
-
-/* Touch: always shown, quiet, 44px target at the row's right edge. Popovers and the phone
-   sheet sit on --bg, where --disabled is only 2.86:1, so the quiet grey is --muted. */
 @media (hover: none) {
   .only-btn {
     opacity: 1;
@@ -2105,12 +1612,10 @@ input[type="checkbox"] {
     min-width: 44px;
     min-height: 44px;
   }
-
   .family-group {
     --row-h: 44px;
     --caret-w: 44px;
   }
-
   .family-caret,
   .family-caret-spacer {
     width: 44px;
@@ -2118,53 +1623,39 @@ input[type="checkbox"] {
     min-height: 44px;
   }
 }
-
 #pop-conference,
 #pop-school {
   width: 280px;
 }
-
-/* Head-to-head control at the top of the School popover (04.7 D-11). */
 #school-match {
   display: flex;
   width: 100%;
   margin-bottom: var(--space-sm);
 }
-
 #school-match[hidden] {
   display: none;
 }
-
 #school-match button {
   flex: 1;
 }
-
-/* Room for the Only button beside the name and count (plan 04.2-10), and for the 44px
-   logo slot (Phase 28) so "FBS Independents" stays on one line. */
 #pop-conference {
   width: 380px;
 }
-
-/* D-28: the Networks popover fits its visible rows. The count column is fixed so a count
-   change alone never changes the width. */
 #pop-networks,
 #nfl-pop-networks {
   width: max-content;
   min-width: 240px;
   max-width: min(360px, calc(100vw - 16px));
 }
-
 :is(#filter-networks, .nfl-filter-networks) .option-count {
   flex: none;
   width: 7ch;
   min-width: 0;
 }
-
 @media (max-width: 480px) {
   .filter-trigger {
     max-width: 100%;
   }
-
   #pop-networks,
   #nfl-pop-networks,
   #pop-conference,
@@ -2173,13 +1664,11 @@ input[type="checkbox"] {
     width: auto;
   }
 }
-
 #person-results .option-count,
 #person-results li.is-zero,
 #person-results li.is-zero .option-name {
   color: var(--disabled);
 }
-
 #filter-seasons,
 #filter-networks,
 #filter-slots,
@@ -2189,24 +1678,15 @@ input[type="checkbox"] {
 #filter-postseason {
   margin-bottom: var(--space-lg);
 }
-
 .network-list,
 .family-group {
   padding-left: var(--space-md);
 }
-
 .family-group {
   border: none;
   margin: 0 0 var(--space-sm) 0;
-  /* `<fieldset>`'s UA default padding (Chromium: ~0.35em/0.75em/0.625em on
-     top/sides/bottom) was only ever overridden on the left; the leftover
-     top+bottom padding added roughly 15px of unstyled space around every
-     family group -- the actual root cause of "too much vertical spacing"
-     between network entries, since most families hold only 1-3 networks and
-     so read to the eye as adjacent "network rows" (Rule 1). */
   padding: 0;
 }
-
 .family-group legend {
   width: 100%;
   box-sizing: border-box;
@@ -2214,39 +1694,22 @@ input[type="checkbox"] {
   margin: 0;
   font: var(--font-body);
 }
-
 .network-list {
   list-style: none;
-  /* `<ul>`'s UA default margin (~1em top/bottom, at the *inherited* 16px
-     body font size since this list never sets its own font-size) added
-     another ~32px of unstyled space around the checklist on top of the
-     fieldset padding above -- also part of Rule 1's root cause. */
   margin: 0;
 }
-
 .network-list li {
   margin-bottom: var(--space-xs);
 }
-
-/* The label wrapping each checkbox carries its own `.filter-popover
-   label`/`.sheet-body label` margin-bottom (space-sm, 8px) for standalone
-   filter rows (slots, role); inside the network list that stacked on top of
-   the `<li>`'s own margin-bottom, roughly doubling the intended gap between
-   rows. The `<li>` already supplies the compact spacing for this list, so
-   the label itself contributes none here. (Needs the `#filter-networks`
-   prefix to out-specificity the generic rule above -- a bare `.network-list
-   label` rule loses to it regardless of source order.) */
 :is(#filter-networks, .nfl-filter-networks) .network-list label {
   margin-bottom: 0;
 }
-
 #season-counts-details summary {
   font: var(--font-body);
   color: var(--muted);
   cursor: pointer;
   margin-top: var(--space-sm);
 }
-
 #season-counts {
   list-style: none;
   margin: var(--space-sm) 0 0 0;
@@ -2254,20 +1717,9 @@ input[type="checkbox"] {
   font: var(--font-body);
   font-variant-numeric: tabular-nums;
 }
-
 #season-counts li.out-of-range {
   color: var(--muted);
 }
-
-/* ---------- Chart tooltip (D-22) ---------- */
-
-/* The default TOOLTIP_MODE 'html' tooltip (site/modules/tooltip.js),
-   replacing Plotly's own hover label so a network name can render as a real
-   filled pill (SITE-26). `pointer-events: none` so it can never steal hover
-   or a click from the dots underneath it. */
-/* D-29: the 2px border is family-colored via an inline `borderColor`
-   (tooltip.js's `renderTooltipContent`) -- the token here is only the
-   pre-hover/no-JS fallback. */
 .chart-tooltip {
   position: fixed;
   z-index: 30;
@@ -2281,10 +1733,6 @@ input[type="checkbox"] {
   box-shadow: none;
   font: var(--font-body);
 }
-
-/* notes-6: the hovered-dot ring is a DOM overlay, not a Plotly trace or
-   marker.line -- no restyle/relayout per hover (04.2 D-01), no D-31 edge
-   speckles. Fixed and out of flow, so nothing on the page shifts. */
 .chart-hover-ring {
   position: fixed;
   z-index: 29;
@@ -2294,8 +1742,6 @@ input[type="checkbox"] {
   border-radius: 50%;
   box-shadow: 0 0 0 2px var(--bg);
 }
-
-/* notes-2 #4: the hovered bar group's outline, in the scatter ring's tokens. */
 .bars-hover-outline {
   position: fixed;
   z-index: 29;
@@ -2305,34 +1751,25 @@ input[type="checkbox"] {
   border-radius: 2px;
   box-shadow: 0 0 0 2px var(--bg);
 }
-
-/* A header tip (NFL season table) stays open while the pointer rests on it (WCAG 1.4.13). */
 .chart-tooltip[data-hoverable] {
   pointer-events: auto;
 }
-
-/* A formula line in a header tip (the Special games sum) never wraps mid-expression (v2.1);
-   the tip widens for it on desktop and the line drops to the caption size on a phone. */
 .chart-tooltip .tooltip-formula {
   display: block;
   white-space: nowrap;
 }
-
 .chart-tooltip:has(.tooltip-formula) {
   max-width: min(520px, calc(100vw - 16px));
 }
-
 @media (max-width: 480px) {
   .chart-tooltip .tooltip-formula {
     font: var(--font-caption);
   }
 }
-
 .chart-tooltip .tooltip-title {
   display: block;
   font-weight: var(--weight-semibold);
 }
-
 .tooltip-networks {
   display: flex;
   flex-wrap: wrap;
@@ -2340,62 +1777,48 @@ input[type="checkbox"] {
   gap: var(--space-xs);
   margin: var(--space-xs) 0;
 }
-
 .tooltip-hint {
   color: var(--muted);
   margin-top: var(--space-xs);
 }
-
-/* Phase 11 D-02: venue hover card (pie left, Games/Viewers table right). */
 .chart-tooltip[data-kind='venue'] {
   max-width: min(296px, calc(100vw - 32px));
-  /* a long network name plus the Viewers column needs the width the default 16px side
-     padding would take */
   padding-left: 10px;
   padding-right: 10px;
 }
-
 .chart-tooltip .tooltip-venue-body {
   display: flex;
   gap: 6px;
   align-items: flex-start;
   margin-top: var(--space-xs);
 }
-
 .chart-tooltip .tooltip-pie {
   flex: none;
 }
-
 .chart-tooltip .tooltip-venue-table {
   font-size: 14px;
   line-height: 1.4;
   border-collapse: collapse;
 }
-
 .chart-tooltip .tooltip-venue-table td:first-child {
-  /* hanging indent: a long network name wraps under itself, the swatch stays on line one */
   padding-left: 12px;
   text-indent: -12px;
 }
-
 .chart-tooltip .tooltip-venue-table th,
 .chart-tooltip .tooltip-venue-table td.num {
   white-space: nowrap;
 }
-
 .chart-tooltip .tooltip-venue-table th {
   color: var(--muted);
   font-weight: 400;
   text-align: right;
   padding-left: 4px;
 }
-
 .chart-tooltip .tooltip-venue-table td.num {
   text-align: right;
   font-variant-numeric: tabular-nums;
   padding-left: 4px;
 }
-
 .chart-tooltip .tooltip-venue-table .tooltip-swatch {
   width: 8px;
   height: 8px;
@@ -2403,15 +1826,11 @@ input[type="checkbox"] {
   border-radius: 50%;
   outline: none;
 }
-
 .chart-tooltip .tooltip-footnote {
   font-size: 14px;
   color: var(--muted);
   margin: var(--space-xs) 0 0;
 }
-
-/* NFL Special games hover (notes 15): one row per shown category, keyed by the same colour
-   dot as its legend chip, with the count right-aligned in tabular figures. */
 .chart-tooltip .tooltip-counts {
   width: 100%;
   margin: var(--space-xs) 0;
@@ -2419,18 +1838,14 @@ input[type="checkbox"] {
   font-size: 14px;
   line-height: 1.4;
 }
-
 .chart-tooltip .tooltip-counts td {
   padding: 1px 0;
   vertical-align: top;
 }
-
 .chart-tooltip .tooltip-counts td:first-child {
-  /* hanging indent: a wrapped label or sub-line stays clear of the dot */
   padding-left: 16px;
   text-indent: -16px;
 }
-
 .chart-tooltip .tooltip-counts td.num {
   padding-left: var(--space-md);
   text-align: right;
@@ -2438,7 +1853,6 @@ input[type="checkbox"] {
   font-variant-numeric: tabular-nums;
   font-weight: var(--weight-semibold);
 }
-
 .tooltip-counts-dot {
   display: inline-block;
   width: 8px;
@@ -2447,52 +1861,36 @@ input[type="checkbox"] {
   border-radius: 50%;
   vertical-align: 0.05em;
 }
-
 .chart-tooltip .tooltip-counts-sub {
   display: block;
   text-indent: 0;
   color: var(--muted);
 }
-
 .chart-tooltip .tooltip-aside {
   color: var(--muted);
 }
-
-/* Bowl / playoff icon (notes-4 A1/A2a): inline SVG in `currentColor` from
-   icons.js, shared by the tooltip and the detail panel. Each kind takes its
-   own color from the tokens above. */
 .game-type-icon {
   vertical-align: -0.125em;
   flex: none;
 }
-
 .game-type-icon[data-kind="playoff"] {
   color: var(--game-playoff);
 }
-
 .game-type-icon[data-kind="bowl"] {
   color: var(--game-bowl);
 }
-
 .game-type-icon[data-kind="rivalry"] {
   color: var(--game-rivalry);
 }
-
-/* A CFP game at a bowl shows two icons; keep a small gap between them. */
 .game-type-icon + .game-type-icon {
   margin-left: var(--space-xs);
 }
-
 .panel-game-type .game-type-icon:last-of-type {
   margin-right: var(--space-xs);
 }
-
 .tooltip-game-type .game-type-icon:last-of-type {
   margin-right: var(--space-xs);
 }
-
-/* The title game's emblem follows its trophy in the tooltip and panel: as tall as the text's
-   cap-to-descender run, 4px before the label. */
 .panel-game-type .title-mark,
 .tooltip-game-type .title-mark {
   width: auto;
@@ -2500,46 +1898,27 @@ input[type="checkbox"] {
   vertical-align: -0.2em;
   margin-right: var(--space-xs);
 }
-
-/* D-11 booth tier line: muted, label-size text in the tooltip and the detail panel. */
 .tooltip-booth,
 .panel-booth {
   color: var(--muted);
   font: var(--font-body);
 }
-
 .tooltip-booth {
   margin: var(--space-xs) 0;
 }
-
 .panel-booth {
   margin: var(--space-sm) 0 0;
 }
-
-/* ---------- Chart area ---------- */
-
-/* `#chart-area`'s own children stack top-to-bottom in flex-column flow (not
-   grid) so the ≤480px media query below can reorder the legend row below
-   the chart via `order`, without touching the rest of the page's grid. */
 #chart-area {
   display: flex;
   flex-direction: column;
 }
-
-/* D-08: reserved slot for Phase 04.2's chart-tab bar -- stays in the DOM
-   for that phase to fill, but collapses to 0 height while it's empty
-   (D-25: "the empty chart-tab slot has 0 height"). Once a tab bar lands
-   inside it, `:not(:empty)` restores the fixed height so no reflow happens
-   at that point either. */
 .chart-tabs-slot {
   min-height: 0;
 }
-
 .chart-tabs-slot:not(:empty) {
   min-height: 40px;
 }
-
-/* D-04: the HTML chip legend replacing Plotly's built-in legend. */
 .legend-chips {
   display: flex;
   flex-wrap: wrap;
@@ -2550,8 +1929,6 @@ input[type="checkbox"] {
   margin: 0;
   padding: 0;
 }
-
-/* D-04: legend chips plus the Fade | Hide switch at the row's end. */
 .legend-row {
   display: flex;
   flex-wrap: wrap;
@@ -2559,25 +1936,19 @@ input[type="checkbox"] {
   column-gap: var(--space-md);
   row-gap: var(--space-sm);
 }
-
 .dots-toggle {
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
   margin-inline-start: auto;
 }
-
 .dots-caption {
   font: var(--font-body);
   color: var(--muted);
 }
-
 .dots-toggle .segmented {
   margin-bottom: 0;
 }
-
-/* SITE-26: shared filled text-pill treatment (legend chips, panel/table
-   network pills -- pill.js's `makePill`). */
 .pill {
   display: inline-block;
   font: var(--font-body);
@@ -2586,7 +1957,6 @@ input[type="checkbox"] {
   white-space: nowrap;
   border: 2px solid transparent;
 }
-
 .legend-chip {
   display: inline-flex;
   align-items: center;
@@ -2600,62 +1970,44 @@ input[type="checkbox"] {
   cursor: pointer;
   font: var(--font-body);
   white-space: nowrap;
-  /* D-07: double-tap zoom off; pan and pinch kept. */
   touch-action: manipulation;
   user-select: none;
 }
-
-/* Round 3: a colour mark plus a label, no outline. On = filled mark and --ink label; off =
-   empty ring (truly empty) and --muted label; no games = dotted ring and --legend-none label
-   (4.61:1 light, 5.24:1 dark). The mark colour arrives as --mark from legend.js. */
 .legend-chip[aria-pressed="false"] {
   color: var(--muted);
 }
-
 .legend-chip[aria-pressed="false"] .legend-dot {
   background: transparent;
 }
-
 .legend-chip[data-offered="false"] {
   color: var(--legend-none);
 }
-
 .legend-chip[data-offered="false"] .legend-dot {
   background: transparent;
   border-style: dotted;
 }
-
 .legend-chip:hover .legend-label {
   text-decoration: underline;
 }
-
 .legend-chip:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
 .chart-tabs {
   display: flex;
   gap: 4px;
   border-bottom: 1px solid var(--rule);
   min-height: 40px;
   box-sizing: border-box;
-  /* The only rule that sets the tab-row-to-module gap (SHELL-04). */
   margin-bottom: var(--gap-bar-content);
-  /* Six tabs (This weekend added in Phase 18) stay on one row by scrolling sideways inside the
-     bar when the window is narrow, so the page never scrolls; no tab label is clipped or
-     wrapped. The scrollbar is hidden, the selected tab is brought into view by chart-tabs.js,
-     and the keyboard still reaches every tab. */
   max-width: 100%;
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
 }
-
 .chart-tabs::-webkit-scrollbar {
   display: none;
 }
-
 .chart-tab {
   font: var(--font-body);
   padding: var(--space-sm) var(--space-md);
@@ -2665,20 +2017,16 @@ input[type="checkbox"] {
   color: var(--muted);
   cursor: pointer;
 }
-
 .chart-tab[aria-selected="true"] {
   color: var(--ink);
   font-weight: var(--weight-semibold);
   border-bottom-color: var(--ink);
 }
-
 .chart-tab[aria-disabled="true"] {
   color: var(--disabled);
   cursor: not-allowed;
   border-bottom-color: transparent;
 }
-
-/* This weekend (Phase 18, D-20): controls the view does not use stay visible but grey. */
 .filter-trigger[aria-disabled="true"],
 .filter-trigger[aria-disabled="true"].is-changed {
   color: var(--disabled);
@@ -2686,185 +2034,138 @@ input[type="checkbox"] {
   background: transparent;
   cursor: not-allowed;
 }
-
 .filter-trigger[aria-disabled="true"] .filter-label,
 .filter-trigger[aria-disabled="true"] .filter-value {
   color: var(--disabled);
 }
-
 .dots-toggle.is-unused {
   color: var(--disabled);
 }
-
 .dots-toggle.is-unused .dots-caption,
 .dots-toggle.is-unused .segmented button {
   color: var(--disabled);
   cursor: not-allowed;
 }
-
 .unused-hint {
   color: var(--muted);
 }
-
 .chart-tab:focus-visible {
   outline: 2px solid var(--accent);
-  /* Inside the box: the scrolling tab bar would clip an outer ring. */
   outline-offset: -2px;
 }
-
-/* D-14/D-17: both control sets share one grid cell so the slot never shifts. */
 .chart-controls {
   display: grid;
-  /* The controls live in the module header tools now; their spacing is the
-     header's own (D-22: no control's margin box shifts the shared baseline). */
   margin-bottom: 0;
 }
-
 .chart-controls .segmented {
   margin-bottom: 0;
 }
-
 .chart-controls > #scatter-controls,
 .chart-controls > .bar-controls {
   grid-area: 1 / 1;
   justify-self: start;
 }
-
 .scatter-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-xs) var(--space-md);
 }
-
 .axis-group {
   display: flex;
   align-items: center;
   gap: var(--space-xs);
 }
-
 .axis-caption {
   font: var(--font-caption);
   color: var(--muted);
   white-space: nowrap;
 }
-
 .axis-short {
   display: none;
 }
-
 .bar-controls {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-md);
-  /* D-22: one baseline for every control in the row. */
   align-items: baseline;
 }
-
-/* 04.6 D-22: one grouping control with a fixed outer width. A hidden sizer holds all
-   four labels so the box is sized for four options; fewer visible buttons stretch to
-   fill it, so the control's edges and the role control never move. */
 .segmented.by-toggle {
   display: inline-grid;
 }
-
 .by-toggle > .by-sizer,
 .by-toggle > .by-buttons {
   grid-area: 1 / 1;
 }
-
 .by-sizer {
-  /* After the buttons in order-modified order, so the grid's baseline comes from the
-     visible button text, not this zero-height sizer (which sat the box 23px low in the
-     baseline-aligned controls row). */
   order: 1;
   display: flex;
   visibility: hidden;
   height: 0;
   overflow: hidden;
 }
-
 .by-sizer > span {
   font: var(--font-body);
   padding: 0 12px;
   white-space: nowrap;
 }
-
 .by-buttons {
   display: flex;
 }
-
 .by-buttons > button {
   flex: 1 1 auto;
   white-space: nowrap;
 }
-
 .by-buttons > button[hidden] {
   display: none;
 }
-
 .by-short {
   display: none;
 }
-
-/* Tighter side padding at every width keeps the row on one line at 800 with the
-   longer D-31 labels. */
 .bar-controls .segmented button {
   padding-left: 12px;
   padding-right: 12px;
 }
-
 .is-concealed {
   visibility: hidden;
 }
-
-/* A concealed bars chart collapses so the empty/stale note sits in the 520px box
-   at the top of the panel, however tall the previous figure was. */
 #bars-chart.is-concealed {
   max-height: 0;
 }
-
 .bars-title {
   font: var(--font-body);
   font-weight: 600;
   margin: 0 0 var(--space-sm);
 }
-
 .bars-chart-box {
   min-height: 520px;
   position: relative;
   background: var(--bg);
 }
-
 #bars-chart {
   overflow: hidden;
   max-width: 100%;
 }
-
 .bars-footer {
   display: flex;
   gap: var(--space-md);
   align-items: center;
   margin-top: var(--space-sm);
 }
-
 .bars-captions p {
   font: var(--font-body);
   color: var(--muted);
   margin: 0 0 4px;
 }
-
 .counts-list {
   list-style: none;
   padding: 0;
   font: var(--font-body);
   font-variant-numeric: tabular-nums;
 }
-
 .counts-list li {
   margin-bottom: 4px;
 }
-
 .counts-list button {
   background: none;
   border: none;
@@ -2874,17 +2175,14 @@ input[type="checkbox"] {
   cursor: pointer;
   text-align: left;
 }
-
 .counts-list button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
 .counts-list ol {
   list-style: none;
   padding-left: var(--space-md);
 }
-
 .tooltip-swatch,
 .counts-swatch {
   display: inline-block;
@@ -2895,12 +2193,9 @@ input[type="checkbox"] {
   vertical-align: middle;
   outline: 1px solid var(--rule-strong);
 }
-
 .counts-list ol.counts-channels {
   padding-left: var(--space-md);
 }
-
-/* Role tags (D-02): PBP filled ink, Analyst ink outline, Sideline dashed muted. */
 .role-pill {
   display: inline-block;
   font: 400 12px/18px var(--sans);
@@ -2912,52 +2207,39 @@ input[type="checkbox"] {
   vertical-align: baseline;
   margin-left: 4px;
 }
-
 .name-with-roles {
   white-space: nowrap;
 }
-
 .role-pill + .role-pill {
   margin-left: 4px;
 }
-
 .role-pill[data-role="pbp"] {
   background: var(--ink);
   color: var(--bg);
 }
-
 .role-pill[data-role="analyst"] {
   background: transparent;
   color: var(--ink);
 }
-
 .role-pill[data-role="sideline"],
 .role-pill[data-role="unknown"] {
   background: transparent;
   border: 1px dashed var(--muted);
   color: var(--muted);
 }
-
 .crew-box.is-matched {
   border: 1px solid var(--accent);
   border-radius: 3px;
   background: var(--accent-soft);
 }
-
 .segmented .role-pill,
 .option-name > .role-pill:first-child {
   margin-left: 0;
 }
-
-/* The pill supplies its own padding, so its button needs less of its own to
-   keep the bar-controls row on one line at 800px. */
 .segmented button:has(.role-pill) {
   padding-left: var(--space-sm);
   padding-right: var(--space-sm);
 }
-
-/* Crew box (D-09, D-11, D-12). */
-/* D-01: neutral box; accent use (3) is extended to the matched crew box. */
 .crew-box {
   border: 1px solid var(--rule-strong);
   border-radius: 0;
@@ -2967,27 +2249,21 @@ input[type="checkbox"] {
   flex-direction: column;
   gap: var(--space-xs);
 }
-
 .crew-box .crew-name.is-selected {
   font-weight: 600;
 }
-
 .crew-box .crew-feed {
   color: var(--muted);
 }
-
 .crew-missing {
   color: var(--muted);
 }
-
 .crew-box .panel-crew {
   margin: 0;
 }
-
 .crew-box .panel-crew li:last-child {
   margin-bottom: 0;
 }
-
 .segmented {
   display: inline-flex;
   border: 1px solid var(--rule);
@@ -2995,7 +2271,6 @@ input[type="checkbox"] {
   overflow: hidden;
   margin-bottom: var(--space-md);
 }
-
 .segmented button {
   font: var(--font-body);
   min-height: 28px;
@@ -3005,22 +2280,16 @@ input[type="checkbox"] {
   color: var(--ink);
   cursor: pointer;
 }
-
-/* T3: a selected segment is a --surface fill with a 2px ink underline; the weight does not
-   change, so nothing shifts. */
 .segmented button[aria-pressed="true"] {
   background: var(--surface);
   color: var(--ink);
   box-shadow: inset 0 -2px 0 var(--ink);
 }
-
 #chart {
   min-height: 520px;
   background: var(--bg);
   position: relative;
 }
-
-/* D-14: empty-state note over the chart; never shifts layout. */
 .season-empty-note {
   position: absolute;
   inset: 0;
@@ -3034,8 +2303,6 @@ input[type="checkbox"] {
   z-index: 2;
   font: var(--font-body);
 }
-
-/* 04.7 D-06: a boxed note stays legible over faded dots. */
 #season-empty-note {
   inset: auto;
   top: 50%;
@@ -3048,22 +2315,17 @@ input[type="checkbox"] {
   border-radius: 4px;
   padding: var(--space-sm) var(--space-md);
 }
-
 .season-empty-note[hidden] {
   display: none;
 }
-
 .season-empty-title {
   color: var(--ink);
   margin: 0;
 }
-
 .season-empty-hint {
   color: var(--muted);
   margin: 0;
 }
-
-.shape-legend,
 #shape-legend {
   list-style: none;
   display: flex;
@@ -3072,18 +2334,14 @@ input[type="checkbox"] {
   margin: var(--space-sm) 0;
   font: var(--font-body);
 }
-
 .lead-key {
   margin: var(--space-sm) 0;
   font: var(--font-body);
   color: var(--ink);
 }
-
-/* Space stays reserved when the key is off so nothing shifts. */
 .lead-key.is-off {
   visibility: hidden;
 }
-
 .error-banner {
   border: 1px solid var(--error);
   color: var(--error);
@@ -3091,9 +2349,6 @@ input[type="checkbox"] {
   border-radius: 4px;
   margin-top: var(--space-md);
 }
-
-/* ---------- Matched games table ---------- */
-
 .matched-heading-row {
   display: flex;
   align-items: center;
@@ -3102,11 +2357,9 @@ input[type="checkbox"] {
   min-height: var(--space-xl);
   margin: 0 0 var(--space-md) 0;
 }
-
 .matched-heading-row h2 {
   margin: 0;
 }
-
 .venue-chips {
   list-style: none;
   margin: 0;
@@ -3117,39 +2370,27 @@ input[type="checkbox"] {
   min-width: 0;
   max-width: 100%;
 }
-
 #matched-games {
   padding: var(--space-lg) var(--space-lg) var(--space-xl);
-  /* SITE-20: `.games-table` has no `table-layout: fixed`, so its natural width
-     (the Source cell's two links, long crew names, wider fonts) can pass the
-     container's width. That happened on phones and, with wider fonts, just
-     above the 480px breakpoint too. The table scrolls inside this box at every
-     width so the page itself never scrolls sideways; whole-row clicks (D-06)
-     still work inside a scrolled container. */
   overflow-x: auto;
   max-width: 100%;
 }
-
 .empty-state {
   padding: var(--space-lg);
   text-align: center;
 }
-
 .empty-state h3 {
   font: var(--font-heading);
 }
-
 .empty-state p {
   font: var(--font-body);
   color: var(--muted);
 }
-
 .games-table {
   width: 100%;
   border-collapse: collapse;
   font: var(--font-body);
 }
-
 .games-table th,
 .games-table td {
   padding: var(--space-sm) var(--space-md);
@@ -3157,23 +2398,14 @@ input[type="checkbox"] {
   border-bottom: 1px solid var(--rule);
   text-align: left;
 }
-
 .games-table th {
   background: transparent;
   font-weight: var(--weight-semibold);
   border-bottom-color: var(--rule-strong);
 }
-
-/* A row header closes its row with the same hairline as the cells beside it. */
 .games-table tbody th {
   border-bottom-color: var(--rule);
 }
-
-/* Professional table alignment (brief §5), shared by every data table built on
-   `.games-table`: numbers sit right in tabular figures, a head aligns like its data, a text
-   placeholder in a numeric column (`num no-rating`) takes the numbers' alignment, and a
-   numeric column is only as wide as its content (width 1% shrinks it in an auto-layout
-   table; the fixed-layout Crews table sets its own widths). Numbers and dates never wrap. */
 .games-table td.num,
 .games-table th.num {
   text-align: right;
@@ -3181,59 +2413,38 @@ input[type="checkbox"] {
   white-space: nowrap;
   width: 1%;
 }
-
 .games-table th button {
   font-variant-numeric: tabular-nums;
 }
-
-/* Heads sit on the bottom line, so a one-line head shares the baseline of a wrapped one. */
 .games-table thead th {
   vertical-align: bottom;
 }
-
-/* A source link breaks between links, never inside a publisher's name. */
 .games-table td a {
   white-space: nowrap;
 }
-
-/* A qualifier under a figure (the Nielsen + Adobe measurement): its own small muted line. */
 .games-table td.num .num-note {
   display: block;
   color: var(--muted);
   font-size: 12px;
   line-height: 1.4;
 }
-
-/* On desktop the matchup stays on one line, so the table gives it the spare width the crew
-   column would otherwise hold; on a phone the table scrolls and the matchup may wrap. */
 @media (min-width: 481px) {
   .games-table td.matchup {
     white-space: nowrap;
   }
 }
-
-/* A text date ("Sun, Aug 31, 2014") varies in width, so it reads as text: left-aligned
-   with its head, tabular figures, and never wrapped. */
 .games-table td.date {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-
-/* Over a right-aligned column the sort glyph sits left of the label, so the label keeps the
-   numbers' right edge and does not move when the glyph appears. */
 .games-table th.num button {
   flex-direction: row-reverse;
 }
-
 .games-table td {
-  /* Cells share a top, so a one-line Date sits level with the first line of a Matchup that
-     carries pills or a wrapped name (a table cell centres vertically by default). */
   vertical-align: top;
   word-break: break-word;
-  /* No lone score or word on a wrapped line ("Vanderbilt / 3"). */
   text-wrap: pretty;
 }
-
 .games-table th button {
   border: none;
   background: none;
@@ -3245,26 +2456,19 @@ input[type="checkbox"] {
   align-items: center;
   gap: var(--space-xs);
 }
-
 .sort-glyph {
   font: var(--font-body);
 }
-
-/* D-06: the whole row is the click/Enter target that opens the detail
-   panel -- there is no separate Details button/column any more. */
 .games-table tr.row-link {
   cursor: pointer;
 }
-
 .games-table tr.row-link:hover {
   background: var(--surface);
 }
-
 .games-table tr.row-link:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
-
 .badge {
   display: inline-block;
   font: var(--font-body);
@@ -3272,27 +2476,15 @@ input[type="checkbox"] {
   border: 1px solid var(--rule-strong);
   border-radius: 999px;
 }
-
-/* ---------- Detail modal ---------- */
-
-/* SITE-28: a native <dialog> opened with showModal(). Centered on desktop and
-   tablet, a bottom sheet on phones. The stable scrollbar gutter plus the
-   scroll lock keep the page from shifting when it opens (D-01, D-03). Never
-   give #detail-panel an unconditional `display`: it would defeat the closed
-   dialog's display:none (Pitfall 3). */
 html {
   scrollbar-gutter: stable;
 }
-
 html:has(#detail-panel[open]),
 html:has(#nfl-detail-panel[open]),
 html:has(#mlb-detail-panel[open]),
 html:has(dialog.info-modal[open]) {
   overflow: hidden;
 }
-
-/* T3: every modal dialog (the CFB #detail-panel, which also hosts This weekend and the weekend
-   map, and the NFL and MLB hosts) sits on the page colour with a 2px ink top rule. */
 #detail-panel,
 #nfl-detail-panel,
 #mlb-detail-panel,
@@ -3308,15 +2500,12 @@ dialog.detail-panel {
   max-height: 85vh;
   overflow: hidden;
 }
-
-/* D-38: one scroller, .panel-inner; the dialog never scrolls. Gated on [open]. */
 #detail-panel[open],
 #nfl-detail-panel[open],
 #mlb-detail-panel[open] {
   display: flex;
   flex-direction: column;
 }
-
 #detail-panel .panel-inner,
 #nfl-detail-panel .panel-inner,
 #mlb-detail-panel .panel-inner {
@@ -3327,23 +2516,19 @@ dialog.detail-panel {
   box-sizing: border-box;
   overflow-y: auto;
 }
-
 #detail-panel::backdrop,
 #nfl-detail-panel::backdrop,
 #mlb-detail-panel::backdrop {
   background: rgb(0 0 0 / 0.5);
 }
-
 [data-theme="dark"] #detail-panel::backdrop,
 [data-theme="dark"] #nfl-detail-panel::backdrop,
 [data-theme="dark"] #mlb-detail-panel::backdrop {
   background: rgb(0 0 0 / 0.65);
 }
-
 #chart:focus:not(:focus-visible) {
   outline: none;
 }
-
 @keyframes modal-in {
   from {
     opacity: 0;
@@ -3354,7 +2539,6 @@ dialog.detail-panel {
     transform: none;
   }
 }
-
 @keyframes scrim-in {
   from {
     opacity: 0;
@@ -3363,7 +2547,6 @@ dialog.detail-panel {
     opacity: 1;
   }
 }
-
 @media (prefers-reduced-motion: no-preference) {
   #detail-panel[open],
   #nfl-detail-panel[open],
@@ -3371,7 +2554,6 @@ dialog.detail-panel {
   dialog.info-modal[open] {
     animation: modal-in 120ms ease-out;
   }
-
   #detail-panel[open]::backdrop,
   #nfl-detail-panel[open]::backdrop,
   #mlb-detail-panel[open]::backdrop,
@@ -3379,8 +2561,6 @@ dialog.detail-panel {
     animation: scrim-in 120ms ease-out;
   }
 }
-
-/* Phones (<=480px): the same dialog as a bottom sheet. */
 @media (max-width: 480px) {
   #detail-panel,
   #nfl-detail-panel,
@@ -3396,31 +2576,21 @@ dialog.detail-panel {
     border-width: 2px 0 0 0;
   }
 }
-
-/* Bowl lines (D-20, D-21): the core name reads first, the sponsor recedes. */
 .panel-game-type + .panel-game-type {
   margin-top: var(--space-xs);
 }
-
 .panel-bowl .bowl-sponsor {
   color: var(--muted);
   font-weight: 400;
 }
-
 .panel-bowl .bowl-core {
   color: var(--ink);
   font-weight: 600;
 }
-
 .panel-rivalry .rivalry-name {
   color: var(--ink);
   font-weight: 600;
 }
-
-/* Sticky inside the one scroller (D-38), so the only visible close control
-   stays in view while the body scrolls (review WR-04). It shares the dialog's
-   --modal-bg, so it reads as part of the modal while still hiding content that
-   scrolls under it (a transparent x lets the crew box border run through it). */
 #panel-close,
 #nfl-detail-panel .panel-close,
 #mlb-detail-panel .panel-close {
@@ -3433,20 +2603,17 @@ dialog.detail-panel {
   top: 0;
   z-index: 1;
 }
-
 #panel-body h3,
 #nfl-detail-panel .panel-body h3,
 #mlb-detail-panel .panel-body h3 {
   font: var(--font-heading);
   margin: var(--space-md) 0 var(--space-sm) 0;
 }
-
 #panel-body p,
 #nfl-detail-panel .panel-body p,
 #mlb-detail-panel .panel-body p {
   margin: 0 0 var(--space-sm) 0;
 }
-
 .panel-crew,
 .panel-links,
 .panel-flags {
@@ -3454,18 +2621,13 @@ dialog.detail-panel {
   margin: 0 0 var(--space-md) 0;
   padding: 0;
 }
-
 .panel-crew li,
 .panel-flags li {
   margin-bottom: var(--space-xs);
 }
-
 .panel-links li {
   margin-bottom: var(--space-sm);
 }
-
-/* ---------- Footer ---------- */
-
 .site-footer {
   background: var(--bg);
   border-top: 2px solid var(--ink);
@@ -3474,60 +2636,43 @@ dialog.detail-panel {
   font: var(--font-caption);
   color: var(--muted);
 }
-
 .site-footer a {
   color: var(--ink);
   text-decoration: underline;
 }
-
-/* Footer nav: links 16px apart with no separator characters (the markup spaces them);
-   each credit on its own line so none is hidden or run together. */
 .site-footer nav {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-md);
 }
-
 .site-footer .credit-item {
   display: block;
 }
-
-/* "Week" and its number are bound with a no-break space (pages.py, keepTailTogether), and
-   `pretty` keeps a short last line from holding a single word. */
 .site-footer .freshness {
   text-wrap: pretty;
 }
-
 .trademark-line,
 .type-line {
   margin: var(--space-xs) 0;
 }
-
-/* ---------- Methodology / coverage pages ---------- */
-
 .page {
   max-width: 72ch;
   margin: var(--space-3xl) auto;
   padding: 0 var(--space-md);
-  /* A long unbroken string (a file path in code) wraps instead of widening a phone page. */
   overflow-wrap: break-word;
 }
-
 .page h1 {
   font: var(--font-display);
 }
-
 .page h2 {
   font: var(--font-heading);
   margin-top: var(--space-2xl);
 }
-
 .page table {
   border-collapse: collapse;
   width: 100%;
   font-variant-numeric: tabular-nums;
 }
-
 .page table th,
 .page table td {
   border: none;
@@ -3537,39 +2682,28 @@ dialog.detail-panel {
   line-height: 1.4;
   text-align: left;
 }
-
 .page table th {
   font-weight: var(--weight-semibold);
   border-bottom-color: var(--rule-strong);
 }
-
-/* Coverage tables: every column after the first holds counts, so cells and heads sit right
-   (brief §5); the first column (network or season) stays left. */
 .page .coverage-table td,
 .page .coverage-table thead th:not(:first-child),
 .page .coverage-quality-table td:not(:first-child),
 .page .coverage-quality-table thead th:not(:first-child) {
   text-align: right;
 }
-
 .page .coverage-table td,
 .page .coverage-quality-table td {
   white-space: nowrap;
 }
-
-/* A row header closes its row with the cells' hairline, and a network name stays on one line. */
 .page table tbody th {
   border-bottom-color: var(--rule);
   white-space: nowrap;
 }
-
 .table-scroll {
   overflow-x: auto;
   position: relative;
 }
-
-/* Scroll-cue plumbing (13-14): 1px sentinels the IntersectionObserver watches, and the
-   header label. Neither shows on desktop. */
 .scroll-sentinel {
   position: absolute;
   top: 0;
@@ -3578,93 +2712,65 @@ dialog.detail-panel {
   pointer-events: none;
   visibility: hidden;
 }
-
 .scroll-sentinel-start {
   left: 0;
 }
-
 .swipe-cue {
   display: none;
 }
-
-/* The phone twin of the MLB Postseason grid, and its season notes, never show above 480px. */
 .mlb-phone-grid,
 .mlb-phone-season-notes {
   display: none;
 }
-
-/* ---------- Phones (≤480px) ---------- */
-
 @media (max-width: 480px) {
   .toggle-group {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-xs);
   }
-
-  /* The count line is one fixed 24px line: count and detail; the actions live in the panel. */
   #summary,
   #nfl-summary-band {
     display: flex;
     height: 24px;
     margin-top: var(--space-sm);
-    /* Sideways only: a vertical clip cut the serif count's descenders ("games"). */
     overflow-x: clip;
     overflow-y: visible;
   }
-
-  /* The 22px serif count's line is taller than the band: a 20px line on the band's top edge,
-     with its detail on the same baseline, and its descenders hang below unclipped. */
   #summary .sum-left,
   #nfl-summary-band .sum-left {
     height: 24px;
     align-items: baseline;
   }
-
   #summary .summary-count,
   #nfl-summary-band .summary-count {
     line-height: 20px;
   }
-
   #summary .sum-right,
   #nfl-summary-band .sum-right {
     display: none;
   }
-
-  /* D-25: a narrower gutter than the desktop `--space-lg` (24px), still
-     >=16px, so content is never flush with the screen edge. */
   #selection-bar,
   #chart-area,
   #matched-games {
     padding-left: var(--space-md);
     padding-right: var(--space-md);
   }
-
-  /* D-04: on phones the legend chip row renders below the chart, not above
-     it -- `#chart-area`'s flex-column order, not a separate grid area. */
   #legend-row {
     order: 1;
   }
-
   .dots-toggle {
     margin-inline-start: 0;
     flex-basis: 100%;
   }
-
   .dots-toggle .segmented,
   .dots-toggle .segmented button {
     flex: 1;
   }
-
   #shape-legend,
   #chart-area .caption,
   #load-error {
     order: 2;
   }
-
-  /* The phone bottom-sheet `#detail-panel` rules live in the "Detail modal"
-     section's own `(max-width: 480px)` block above. */
-
   button,
   .toggle,
   .chip,
@@ -3678,7 +2784,6 @@ dialog.detail-panel {
   .family-caret-spacer,
   #person-results > li[role="option"],
   .games-table th button,
-  .shape-legend li,
   #panel-close,
   #nfl-detail-panel .panel-close,
   #mlb-detail-panel .panel-close,
@@ -3692,128 +2797,94 @@ dialog.detail-panel {
     min-height: 44px;
     min-width: 44px;
   }
-
-  /* Header tooltip labels are not 44px controls (Phase 17.1 UI-SPEC B4). */
   .games-table th .nfl-tip {
     min-height: 0;
     min-width: 0;
   }
 }
-
 @media (max-width: 480px) {
   #game-search {
     height: 44px;
   }
-
   #game-options [role="radio"],
   #game-options .game-section-head {
     min-height: 44px;
   }
-
   .chart-tabs {
     min-height: 44px;
     gap: 0;
   }
-
   .chart-tab {
     flex: none;
     white-space: nowrap;
     padding-left: var(--space-sm);
     padding-right: var(--space-sm);
   }
-
-  /* 04.6 D-24: exactly two fixed rows: grouping control full width, then the role
-     control. Row 2 stays reserved (the concealed role control keeps its box). */
   .chart-controls > .bar-controls {
     justify-self: stretch;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     row-gap: var(--space-sm);
   }
-
   .scatter-controls {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     row-gap: var(--space-sm);
     width: 100%;
   }
-
   .axis-group {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     column-gap: 0;
   }
-
-  /* Content-sized columns (13-24): equal 1fr columns left "Excitement" 5px short in the wide
-     font at 360px; auto columns size to the labels and still fill the row. */
   #axis-toggle {
     display: grid;
     grid-template-columns: repeat(3, auto);
     width: 100%;
   }
-
-  /* 04.17 D-17: four Y buttons on one row. 271.8px is available at 360px and the full
-     labels need 246.0 (default) to 269.6 (wide font) px; 4 x 1fr would need 365px. */
   #y-toggle {
     display: grid;
     grid-template-columns: repeat(4, auto);
     width: 100%;
   }
-
-  /* 13-19: the module frame (border and, since the restyle, 16px padding at 480px and under) takes
-     34px from this row, so the buttons drop their side padding and the caption sits flush (no
-     column gap); the grid still spreads spare width, and the full labels fit at 360px in the wide
-     font. */
   #y-toggle button {
     padding: 0;
   }
-
   #axis-toggle .axis-long {
     display: none;
   }
-
   #axis-toggle .axis-short {
     display: inline;
   }
-
   #axis-toggle button {
     padding: 0 4px;
   }
-
   .segmented.by-toggle {
     display: flex;
     width: 100%;
   }
-
   .by-sizer {
     display: none;
   }
-
   .by-buttons {
     width: 100%;
   }
-
   .by-buttons > button {
     flex: 1 1 auto;
     min-width: 44px;
     padding: 0 4px;
   }
-
   .by-prefix {
     display: none;
   }
-
   .by-long {
     display: none;
   }
-
   .by-short {
     display: inline;
   }
 }
-
-/* Bars/Butterfly counts list rows: label and count on one line (SITE-34) */
 .counts-list > li > button,
 .counts-list > li > .counts-plain {
   display: inline-flex;
@@ -3821,22 +2892,16 @@ dialog.detail-panel {
   align-items: center;
   flex-wrap: wrap;
 }
-
 .counts-list .counts-n {
   font-weight: 600;
 }
-
 .counts-list .counts-side {
   color: var(--muted);
 }
-
-/* The bars click layer and row-label annotations are clickable (D-18). */
 #bars-chart .nsewdrag,
 #bars-chart g.annotation[data-index] .annotation-text-g {
   cursor: pointer;
 }
-
-/* 04.13 D-01/D-12: the band's label doubles as a 44px info button in the gap row. */
 .band-info {
   position: absolute;
   z-index: 3;
@@ -3851,7 +2916,6 @@ dialog.detail-panel {
   white-space: nowrap;
   color: var(--muted);
   font: var(--font-body);
-  /* Chart text: 12px Roboto Condensed with a halo in the page background (13-12). */
   font-family: var(--plot);
   font-size: 12px;
   font-weight: var(--weight-regular);
@@ -3859,16 +2923,13 @@ dialog.detail-panel {
   text-shadow: -1px -1px 0 var(--bg), 1px -1px 0 var(--bg), -1px 1px 0 var(--bg), 1px 1px 0 var(--bg);
   cursor: pointer;
 }
-
 .band-info[hidden],
 .band-note[hidden] {
   display: none;
 }
-
 .band-info:hover .band-info-text {
   text-decoration: underline;
 }
-
 .band-info-glyph {
   display: inline-flex;
   align-items: center;
@@ -3882,7 +2943,6 @@ dialog.detail-panel {
   font-weight: var(--weight-semibold);
   line-height: 1;
 }
-
 .band-note {
   position: absolute;
   z-index: 3;
@@ -3895,59 +2955,45 @@ dialog.detail-panel {
   font: var(--font-body);
   line-height: 1.5;
 }
-
 .band-note p,
 .band-note ul {
   margin: 0 0 var(--space-sm) 0;
 }
-
 .band-note p:last-child {
   margin-bottom: 0;
 }
-
 .band-note ul {
   padding-left: var(--space-md);
 }
-
 .band-note-title {
   font-weight: var(--weight-semibold);
 }
-
 .band-note a {
   color: var(--ink);
   text-decoration: underline;
 }
-
 .no-rating {
   color: var(--muted);
 }
-
 td.no-rating {
   text-align: left;
 }
-
-/* 04.17 D-17: below 360px the four Y labels no longer fit; only Excitement shortens. */
 @media (max-width: 359px) {
   #y-toggle .axis-long {
     display: none;
   }
-
   #y-toggle .axis-short {
     display: inline;
   }
 }
-
-/* 04.18 Map panel */
 #map-panel {
   position: relative;
   min-height: 520px;
   background: var(--bg);
 }
-
 #map-chart {
   height: 520px;
 }
-
 .map-overlay {
   position: absolute;
   margin: 0;
@@ -3956,112 +3002,80 @@ td.no-rating {
   color: var(--muted);
   pointer-events: none;
 }
-
 .map-note {
   white-space: nowrap;
 }
-
-/* Phase 11 D-09: the key sits on the plot, so its text takes a halo, not a box. */
 .map-key {
   font-size: 14px;
   line-height: 1.4;
   color: var(--muted);
   text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg);
 }
-
 .map-key-heading {
   margin: 0 0 var(--space-xs);
   font-weight: 600;
   color: var(--ink);
 }
-
 .map-key-row {
   display: flex;
   align-items: center;
   gap: var(--space-sm, 8px);
 }
-
 .map-key-item {
   display: inline-flex;
   align-items: center;
   gap: 3px;
 }
-
 .map-key-item svg {
   flex: none;
 }
-
 .map-key-item .map-key-label {
   white-space: nowrap;
   line-height: 20px;
 }
-
-/* v2.1 (todo 2026-10-25-phone-map-blank-bands): on a phone the map box takes the map's own
-   975:610 aspect ratio instead of the desktop's 520px, so no blank band sits above the map, and
-   the key leaves the plot's corner to sit in flow right under it. Desktop is unchanged. */
 @media (max-width: 480px) {
   #map-panel {
     min-height: 0;
   }
-
   #map-chart {
     height: auto;
     aspect-ratio: 975 / 610;
   }
-
   #map-panel .map-key {
     position: static;
     margin: var(--space-sm) 0 0;
   }
-
-  /* The phone map is fixed (no zoom), so its tools row held only concealed scatter controls
-     and a dead Reset zoom: a 140px band above the map. Dropped here as on This weekend. */
   #chart-module[data-view="map"] #chart-tools {
     display: none;
   }
 }
-
-/* ---------- NFL side (999.5-10) ----------
-   The NFL regions share the CFB grid areas. Only one set shows at a time,
-   keyed to body[data-sport]; the CFB regions stay in the DOM. */
-
 body:is([data-sport="nfl"], [data-sport="mlb"]) :is(#toolbar, #selection-bar, #chart-area, #matched-games) {
   display: none;
 }
-
 body:not([data-sport="mlb"]) :is(#mlb-toolbar, #mlb-selection-bar, #mlb-chart-area, #mlb-matched-games, #mlb-detail-panel) {
   display: none;
 }
-
 #mlb-toolbar { grid-area: toolbar; }
 #mlb-selection-bar { grid-area: selection; }
 #mlb-chart-area { grid-area: main; }
 #mlb-matched-games { grid-area: table; }
-
 body:not([data-sport="nfl"]) :is(#nfl-toolbar, #nfl-selection-bar, #nfl-chart-area, #nfl-matched-games) {
   display: none;
 }
-
 #nfl-toolbar { grid-area: toolbar; }
 #nfl-selection-bar { grid-area: selection; }
 #nfl-chart-area { grid-area: main; }
 #nfl-matched-games { grid-area: table; }
-
-/* The NFL modules failed to load (app.js showSportLoadError): the note and its
-   Reload button take NFL's place. Only ever shown on the NFL side. */
 #sport-load-error {
   grid-area: main;
   margin: var(--space-lg);
 }
-
 body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   display: none;
 }
-
 .nfl-filter-layer {
   display: contents;
 }
-
 #nfl-filters-button {
   font: var(--font-body);
   box-sizing: border-box;
@@ -4073,24 +3087,19 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   color: var(--ink);
   cursor: pointer;
 }
-
 #nfl-toolbar button:disabled {
   opacity: 0.5;
   cursor: default;
 }
-
 #nfl-filters-button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
-
 .nfl-filter-popover section {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
-
 .nfl-filter-popover select,
 .nfl-filters-sheet select,
 .nfl-team-search {
@@ -4101,11 +3110,9 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   background: var(--bg);
   color: var(--ink);
 }
-
 .nfl-team-search {
   width: 100%;
 }
-
 .nfl-people-list {
   list-style: none;
   margin: var(--space-sm) 0 0 0;
@@ -4116,34 +3123,22 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   border: 1px solid var(--rule-strong);
   border-radius: 4px;
 }
-
 .nfl-people-list > li[hidden] {
   display: none;
 }
-
-/* The NFL list is a roving-tabindex list (focus moves between rows), so it needs the
-   CFB `.is-active` ring on :focus-visible. */
 .nfl-people-list > li:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
-
-/* The row look (flex, padding, focus ring, .option-check box) comes from the shared
-   `[role="listbox"] > li[role="option"]` and `.option-check` rules, as on CFB (D-18).
-   These two mirror CFB's `#person-results` column rules, which key on that id. */
 .nfl-people-list .option-name {
   flex: 1 1 auto;
   min-width: 0;
   overflow-wrap: anywhere;
 }
-
 .nfl-people-list .option-role,
 .nfl-people-list .option-count {
   flex: none;
 }
-
-/* Booth rows: the PBP and the analyst each get an Announcers-style line (name, then its
-   role pill at the right), stacked so the pills line up as one column, then one count. */
 .nfl-booth-list .option-people {
   flex: 1 1 auto;
   min-width: 0;
@@ -4151,45 +3146,34 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   flex-direction: column;
   gap: var(--space-xs);
 }
-
 .nfl-booth-list .option-line {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
 }
-
-/* Group heads (a network on Crews, a category on Viewership): inset like the rows, labelled
-   like the Category popover's group legends, with Only/All at the right edge. The head is
-   not a `.check-item`, so it reveals its button on its own hover. */
 .nfl-booth-list > li.group-head {
   display: flex;
   align-items: center;
   gap: var(--space-sm);
   padding: var(--space-sm) var(--space-md) 0;
 }
-
 .nfl-booth-list > li.group-head[hidden] {
   display: none;
 }
-
 .nfl-booth-list .group-name {
   flex: 1 1 auto;
   min-width: 0;
   font: var(--font-body);
   font-weight: var(--weight-semibold);
 }
-
-/* Right-aligned in its fixed box (D-31) so Only/All lines up with the counts below. */
 .nfl-booth-list .group-head .only-btn {
   text-align: right;
   padding-right: 0;
 }
-
 .nfl-booth-list .group-head:hover .only-btn,
 .nfl-booth-list .group-head:has(:focus-visible) .only-btn {
   opacity: 1;
 }
-
 .nfl-cat-group,
 .nfl-team-list {
   border: none;
@@ -4197,20 +3181,17 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   padding: 0;
   min-width: 0;
 }
-
 .nfl-cat-group legend {
   font: var(--font-body);
   font-weight: var(--weight-semibold);
   padding: 0;
   margin-bottom: var(--space-xs);
 }
-
 .nfl-team-list {
   max-height: 240px;
   overflow-y: auto;
   margin-top: var(--space-sm);
 }
-
 @media (max-width: 480px) {
   .nfl-filters-sheet input,
   .nfl-filters-sheet select,
@@ -4221,22 +3202,18 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   .nfl-filters-sheet .nfl-people-list > li {
     min-height: 44px;
   }
-
   .nfl-filters-sheet .check-row,
   .nfl-filters-sheet .nfl-people-list > li {
     box-sizing: border-box;
   }
-
   .nfl-filters-sheet .nfl-people-list,
   .nfl-filters-sheet .nfl-team-list {
     max-height: 40vh;
   }
-
   #nfl-filters-button {
     min-height: 44px;
   }
 }
-
 .nfl-filters-sheet #nfl-filters-show-results {
   display: block;
   width: 100%;
@@ -4248,7 +3225,6 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   color: var(--bg);
   cursor: pointer;
 }
-
 .nfl-filters-sheet .nfl-sheet-clear {
   font: var(--font-body);
   padding: var(--space-xs) var(--space-md);
@@ -4258,15 +3234,11 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   color: var(--ink);
   cursor: pointer;
 }
-
 #nfl-selection-bar,
 #mlb-selection-bar {
   padding: 0 var(--space-lg);
   min-width: 0;
 }
-
-/* The NFL and MLB summary is the same 24px fixed box as CFB's, 8px below the row, and
-   its count reads in the same serif as CFB's `.summary-count`. */
 .nfl-summary {
   box-sizing: border-box;
   height: 24px;
@@ -4276,32 +3248,22 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   color: var(--ink);
   line-height: 24px;
   white-space: nowrap;
-  /* Clip sideways only (for the ellipsis): the 22px serif's descenders hang below the 24px
-     line, and a vertical clip cut the "g" of "games". */
   overflow-x: clip;
   overflow-y: visible;
   text-overflow: ellipsis;
 }
-
-/* In the NFL count line the summary is the left side of the band, which sets the spacing. */
 #nfl-summary-band .nfl-summary {
   flex: 1 1 0;
   min-width: 0;
   margin: 0;
 }
-
-/* The NFL and MLB headline is the module title now (module-head). */
 #nfl-headline,
 #mlb-chart-title {
   margin: 0;
 }
-
-/* MLB has no filter bar: its labelled selection area takes the bar's place,
-   32px high, in the same position (SHELL-03). */
 #mlb-toolbar {
   display: none;
 }
-
 .mlb-selection-area {
   display: flex;
   align-items: center;
@@ -4310,7 +3272,6 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   box-sizing: border-box;
   min-width: 0;
 }
-
 .mlb-selection-note {
   margin: 0;
   font: var(--font-body);
@@ -4320,18 +3281,14 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   text-overflow: ellipsis;
   min-width: 0;
 }
-
 #mlb-selection-area #mlb-clear-selection {
   margin-left: auto;
 }
-
-/* MLB chips are square like the count line's (Round 3b), at every width. */
 #mlb-chips > .chip {
   border: 1px solid var(--rule-strong);
   border-radius: 3px;
   background: transparent;
 }
-
 #nfl-chips,
 #mlb-chips {
   list-style: none;
@@ -4341,31 +3298,22 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   flex-wrap: wrap;
   gap: var(--space-xs);
 }
-
-/* Phone: a long booth chip shrinks and truncates its name instead of pushing Clear selection
-   past the right edge (the 481px-and-up rules above do this for wider screens). */
 @media (max-width: 480px) {
   #mlb-chips {
     flex: 0 1 auto;
     min-width: 0;
   }
-
   #mlb-chips > .chip {
     min-width: 0;
   }
-
-  /* With a pick the chip says what is selected, so the "Filters: none" note steps aside and
-     the chip gets the row instead of truncating to two letters. */
   .mlb-selection-area:has(#mlb-chips > .chip) .mlb-selection-note {
     display: none;
   }
-
   .mlb-selection-area .toggle {
     flex: none;
     white-space: nowrap;
   }
 }
-
 #nfl-chart-area,
 #mlb-chart-area {
   padding: var(--space-md) var(--space-lg) 0;
@@ -4373,56 +3321,41 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   display: flex;
   flex-direction: column;
 }
-
 #nfl-chart-area,
 #mlb-chart-area,
 #nfl-matched-games,
 #mlb-matched-games {
   min-width: 0;
 }
-
 #nfl-matched-games {
   padding: var(--space-lg) var(--space-lg) var(--space-xl);
 }
-
-/* MLB's Matched games takes the CFB module frame (.module: 1px rule, 20/24px padding, 16px on
-   a phone, 32px below); only the scroll box is added here. */
 #nfl-matched-games,
 #mlb-matched-games {
   overflow-x: auto;
   max-width: 100%;
 }
-
-/* The framed module sits on the same gutter as the chart module above it. */
 #mlb-matched-games {
   margin-inline: var(--space-lg);
 }
-
-
 .nfl-status {
   position: relative;
   min-height: 520px;
 }
-
 .nfl-status[hidden],
 .nfl-view[hidden] {
   display: none;
 }
-
 .nfl-chart {
   position: relative;
   min-height: 520px;
   background: var(--bg);
 }
-
 .nfl-captions {
   color: var(--muted);
   font: var(--font-body);
   margin-top: var(--space-sm);
 }
-
-/* JS-WR-04: each NFL view's data table stays visually hidden until keyboard
-   focus enters it, then shows in place so the focused button can be seen. */
 #nfl-chart-area .nfl-data-table:focus-within,
 #mlb-chart-area .nfl-data-table:focus-within {
   position: static;
@@ -4434,53 +3367,39 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   white-space: normal;
   margin-top: var(--space-md);
 }
-
 .nfl-breakdown {
   margin-top: var(--space-md);
 }
-
 .nfl-show-all {
   align-self: flex-start;
   margin-top: var(--space-sm);
   text-align: center;
 }
-
-/* An expand/collapse button, not a filter: no reserved check slot, so the label sits centered. */
 .nfl-show-all[aria-pressed]::before {
   content: none;
 }
-
-/* The season-by-season table's group rules: the one table with vertical rules (D-11). */
 .games-table .nfl-vrule {
   border-left: 1px solid var(--muted);
 }
-
 .games-table th.nfl-spanner {
   text-align: center;
   border-bottom: 0;
 }
-
 .nfl-spanner-label {
   display: block;
   border-bottom: 1px solid var(--rule-strong);
   padding-bottom: var(--space-xs);
 }
-
 .games-table td.nfl-total {
   font-weight: var(--weight-semibold);
 }
-
-/* Notes 15: a pending count's footnote star hangs past the digits, so the column still aligns. */
 .games-table td.nfl-pending {
   position: relative;
 }
-
 .games-table td.nfl-pending .nfl-pending-mark {
   position: absolute;
   color: var(--muted);
 }
-
-/* Header with a tooltip: dotted underline, no icon. Beats `.games-table th button`. */
 .games-table th .nfl-tip {
   font: inherit;
   color: inherit;
@@ -4494,51 +3413,35 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   text-decoration-color: var(--muted);
   text-underline-offset: 4px;
 }
-
 .games-table th .nfl-tip:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
 .nfl-muted {
-  /* NFL-only: CFB has no inline muted tag; used by table cells for window-level and lineup tags. */
   color: var(--muted);
 }
-
-/* A secondary line under a Matched games cell: the kickoff time under the date, the slot and
-   flag categories under the matchup. Both are a block of the cell's own 14px / 1.4 line box, so
-   line 2 of every cell in a row shares a top; no indent, no pill. */
 .games-sub {
   display: block;
   color: var(--muted);
   margin: 0;
   padding: 0;
 }
-
-/* A crew cell's people wrap as whole units (name + role pills). Each person after the first
-   carries its " · " in a gutter to its left; the list is shifted left by that gutter and
-   clips sideways, so a person who starts a line has its separator clipped away and a person
-   who follows another on the same line keeps it. Pure CSS, so it holds on every resize. */
 .crew-list {
   display: block;
   overflow-x: clip;
 }
-
 .crew-list-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  /* A wrapped line's pills would otherwise touch the pills of the line above. */
   row-gap: var(--space-xs);
   margin-left: calc(-1 * var(--space-md));
 }
-
 .crew-item {
   position: relative;
   padding-left: var(--space-md);
   white-space: nowrap;
 }
-
 .crew-sep {
   position: absolute;
   left: 0;
@@ -4546,7 +3449,6 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   width: var(--space-md);
   text-align: center;
 }
-
 .nfl-matchup-btn {
   border: none;
   background: transparent;
@@ -4555,28 +3457,18 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   font: inherit;
   text-align: left;
   cursor: pointer;
-  /* The whole row is the 44px touch target; the touch minimum on `button` would centre the
-     text 12px below the Date's first line. */
   min-height: 0;
   min-width: 0;
-  /* Its own block, so the category line below starts at the button's left edge. */
   display: block;
 }
-
-/* A real button (keyboard and screen-reader opener) that reads as plain matchup text like
-   CFB's cell; the underline appears on hover and focus. */
 .nfl-matchup-btn:hover,
 .nfl-matchup-btn:focus-visible {
   text-decoration: underline;
 }
-
 .nfl-games-summary {
   margin: 0 0 var(--space-sm) 0;
   color: var(--muted);
 }
-
-/* ---------- Sport switch (CFB | NFL, D-05) ---------- */
-
 #sport-switch {
   display: inline-flex;
   gap: var(--space-xs);
@@ -4585,7 +3477,6 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   border-radius: 0;
   overflow: visible;
 }
-
 #sport-switch button {
   min-height: 0;
   padding: var(--space-sm) var(--space-md);
@@ -4593,30 +3484,25 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   color: var(--muted);
   border-bottom: 2px solid transparent;
 }
-
 #sport-switch button[aria-pressed="true"] {
   background: transparent;
   color: var(--ink);
   font-weight: var(--weight-semibold);
   border-bottom-color: var(--ink);
 }
-
 @media (max-width: 480px) {
   #topbar:has(#sport-switch) {
     flex-wrap: wrap;
     justify-content: space-between;
   }
-
   #sport-switch {
     margin-left: auto;
   }
-
   #sport-switch button {
     min-width: 44px;
     min-height: 44px;
   }
 }
-
 @media (max-width: 360px) {
   #sport-switch {
     display: grid;
@@ -4625,48 +3511,33 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
     margin: 0 0 var(--space-sm);
   }
 }
-
-/* Phase 26 critique: from 481 to 767px the 27px title, the sport switch and the page links
-   cannot share one row, and the title wrapped onto two or three lines. Methodology and
-   Coverage are in the footer nav, so the header drops them here as it does on a phone, and
-   the title never wraps. Below 600px the title takes the 22px heading size and the switch
-   buttons lose half their side padding, so CFB, NFL and MLB still fit beside it at 481px. */
 @media (min-width: 481px) and (max-width: 767px) {
   .header-links {
     display: none;
   }
-
   .site-title {
     white-space: nowrap;
   }
-
   #theme-slot {
     margin-left: auto;
   }
 }
-
 @media (min-width: 481px) and (max-width: 599px) {
   .site-title {
     font-size: 22px;
   }
-
   #sport-switch button {
     padding-inline: var(--space-sm);
   }
 }
-
 .nfl-breakdown-lines {
   display: grid;
   gap: var(--space-xs);
   margin-bottom: var(--space-sm);
 }
-
 .nfl-breakdown-lines p {
   margin: 0;
 }
-
-/* NFL control rows: fixed-width groups side by side, never stretched to the row (the shared
-   `.chart-controls` is a one-cell grid built for CFB's single controls block). */
 .nfl-crews-controls,
 .nfl-viewership-controls {
   display: flex;
@@ -4674,10 +3545,6 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   align-items: center;
   gap: var(--space-xs) var(--space-md);
 }
-
-/* U8: the NFL Scatter's axis groups and Reset zoom, laid out as the MLB Scatter's are. In the
-   one-cell `.chart-controls` grid Reset zoom stretched to the groups' width and touched them;
-   here it keeps its content width and the --space-sm gap, wrapping right-aligned on a phone. */
 .nfl-scatter-controls {
   display: flex;
   flex-wrap: wrap;
@@ -4685,26 +3552,17 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   justify-content: flex-end;
   gap: var(--space-sm);
 }
-
 .nfl-scatter-controls .reset-zoom {
   flex: none;
 }
-
-/* The phone `.axis-group` grid has no column gap (CFB's caption sits inside its row); the NFL
-   Measure caption keeps the 4px key-gap token so it does not touch the Viewers button. */
 .nfl-viewership-controls .axis-group {
   column-gap: var(--space-xs);
 }
-
 .nfl-coverage,
 .nfl-published-note {
   color: var(--muted);
   font: var(--font-body);
 }
-
-/* The key to the two fills of a network's group on the NFL all-games bars (solid = special
-   games, light = other games). A caption, not a control: neutral marks, since it reads for
-   every network colour. */
 .nfl-shade-key {
   display: inline-flex;
   align-items: center;
@@ -4713,56 +3571,38 @@ body:not([data-sport="nfl"], [data-sport="mlb"]) #sport-load-error {
   font: var(--font-caption);
   color: var(--muted);
 }
-
 .nfl-shade-key[hidden] {
   display: none;
 }
-
 .nfl-shade-key-item {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   white-space: nowrap;
 }
-
 .nfl-shade-key-mark {
   width: 18px;
   height: 10px;
 }
-
 .nfl-shade-key-mark.is-solid {
   background: var(--muted);
 }
-
 .nfl-shade-key-mark.is-light {
   background: color-mix(in srgb, var(--muted) 25%, transparent);
 }
-
-/* The all-games season table has short network heads, so it is as wide as its content
-   (numeric columns only as wide as their numbers) instead of stretching Season across the
-   module. */
 .games-table.nfl-network-table {
   width: auto;
 }
-
-/* The shared 1% numeric-cell width would stretch an auto-width table back out to the module. */
 .games-table.nfl-network-table :is(td, th).num {
   width: auto;
 }
-
-/* NFL-only: the legend info button sits in the legend row's flex flow, not absolutely
-   over a chart as in CFB (the legend row has no plot geometry). It opens an info modal. */
 .nfl-legend-info {
   position: static;
 }
-
-/* An info modal (the NFL Special games category definitions) is the game panel's frame with
-   its own content: one scroller, the sticky close button on the modal fill, the same backdrop. */
 dialog.info-modal[open] {
   display: flex;
   flex-direction: column;
 }
-
 dialog.info-modal .panel-inner {
   padding: var(--space-lg);
   flex: 1 1 auto;
@@ -4770,15 +3610,12 @@ dialog.info-modal .panel-inner {
   box-sizing: border-box;
   overflow-y: auto;
 }
-
 dialog.info-modal::backdrop {
   background: rgb(0 0 0 / 0.5);
 }
-
 [data-theme="dark"] dialog.info-modal::backdrop {
   background: rgb(0 0 0 / 0.65);
 }
-
 dialog.info-modal .panel-close {
   border: none;
   background: var(--modal-bg);
@@ -4790,79 +3627,55 @@ dialog.info-modal .panel-close {
   top: 0;
   z-index: 1;
 }
-
 dialog.info-modal h2 {
   margin: 0 0 var(--space-md) 0;
   font: var(--font-heading);
 }
-
 dialog.info-modal .panel-body p {
   margin: 0 0 var(--space-sm) 0;
   font: var(--font-body);
   line-height: 1.5;
 }
-
 dialog.info-modal .panel-body p:last-child {
   margin-bottom: 0;
 }
-
-/* NFL-only: Viewership anchors its note under the button instead of over a chart. */
 .nfl-band-info-wrap {
   position: relative;
 }
-
 .nfl-band-info-wrap .band-info {
   position: static;
 }
-
 .nfl-band-info-wrap .band-note {
   top: 100%;
   right: 0;
 }
-
-/* NFL-only: crew-source line inside the crew box. */
 .crew-source-note {
   margin: var(--space-xs) 0 0 0;
   color: var(--muted);
   font: var(--font-body);
 }
-
-/* NFL-only: Avg viewers scope footnote mark and rated-game count in the Crews table. */
-.footnote-mark {
-  margin-left: 2px;
-  cursor: help;
-}
-
 .rated-n {
   display: block;
   color: var(--muted);
   font: var(--font-body);
   font-weight: normal;
 }
-
-/* ---------- MLB detail panel and games table (09-17) ----------
-   The MLB panel and table reuse the NFL rules above; these cover what is MLB's own. */
-
 .mlb-source-tag {
   font-size: 12px;
 }
-
 .mlb-credit {
   color: var(--muted);
   font: var(--font-body);
 }
-
 #mlb-detail-panel .mlb-lineup-note {
   color: var(--muted);
 }
-
 .mlb-lineups {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-md) var(--space-lg);
   margin: 0 0 var(--space-md) 0;
 }
-
 .mlb-lineup h4 {
   margin: 0 0 var(--space-xs) 0;
   padding-bottom: var(--space-xs);
@@ -4870,13 +3683,11 @@ dialog.info-modal .panel-body p:last-child {
   font: var(--font-body);
   font-weight: var(--weight-semibold);
 }
-
 .mlb-lineup-list {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-
 .mlb-lineup-list li {
   display: grid;
   grid-template-columns: 2em minmax(0, 1fr) 2.5em;
@@ -4885,97 +3696,71 @@ dialog.info-modal .panel-body p:last-child {
   padding: 2px 0;
   font: var(--font-body);
 }
-
 .mlb-lineup-list .mlb-slot {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-
 .mlb-lineup-list .mlb-pos {
   color: var(--muted);
   text-align: right;
 }
-
-/* The starting pitcher sits below the nine with a hairline, so the batting order reads as one run. */
 .mlb-lineup-list .mlb-sp {
   margin-top: var(--space-xs);
   padding-top: var(--space-xs);
   border-top: 1px solid var(--rule);
 }
-
 @media (max-width: 420px) {
   .mlb-lineups {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-
-/* MLB Apple crews: pending quality cells and the lead-minus-others lines. The booth table
-   itself reuses the NFL booth-table rules above. */
 .mlb-apple-table td.mlb-pending {
   color: var(--muted);
   font: var(--font-body);
   font-variant-numeric: tabular-nums;
-  /* "pending Retrosheet 2026" is wider than the 144px Stakes and Excitement columns; on one
-     line it ran into the next column. It wraps, right-aligned, like the Crew listed cell. */
   white-space: normal;
 }
-
 .mlb-apple-table .rated-n {
   display: block;
   color: var(--muted);
   font: var(--font-body);
 }
-
 .mlb-lead-lines {
   margin: var(--space-md) 0 var(--space-xs) 0;
 }
-
 .mlb-lead-lines p {
   margin: 0 0 var(--space-xs) 0;
 }
-
 .mlb-lead-title {
   font-weight: var(--weight-semibold);
 }
-
 .mlb-lead-line[data-pending="true"] {
   color: var(--muted);
 }
-
 .mlb-lead-measure {
   display: inline-block;
   min-width: 6.5em;
   font-weight: var(--weight-semibold);
 }
-
 .mlb-rr-note {
   margin: 0 0 var(--space-xs) 0;
 }
-
-/* MLB postseason grid: seasons down, rounds across. Whitespace and hairlines group the cells;
-   on phones every season becomes a stacked block with the round named above each cell. */
 .mlb-grid-wrap {
   overflow: auto;
   max-height: min(640px, calc(100vh - 280px));
   min-height: 320px;
   overscroll-behavior: contain;
-  /* The table's closing rule: without it the box cut a row mid-line with no visible edge,
-     which read as clipped text rather than a scroll box. */
   border-bottom: 1px solid var(--rule-strong);
 }
-
 .mlb-grid-wrap:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
 .mlb-grid {
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
 }
-
-/* Frozen header row and Season column inside the scroll box (N1). */
 .mlb-grid thead th {
   position: sticky;
   top: 0;
@@ -4984,29 +3769,23 @@ dialog.info-modal .panel-body p:last-child {
   border-bottom: none;
   box-shadow: inset 0 -1px 0 var(--rule-strong);
 }
-
 .mlb-grid thead th.mlb-season-col {
   z-index: 3;
 }
-
 .mlb-round-short {
   display: none;
 }
-
 @media (max-width: 1279px) {
   .mlb-round-short {
     display: inline;
   }
-
   .has-short > .mlb-round-long {
     display: none;
   }
 }
-
 .mlb-phone-wrap {
   overflow: visible;
 }
-
 .mlb-grid th.mlb-season-col {
   width: 11em;
   min-width: 11em;
@@ -5016,12 +3795,10 @@ dialog.info-modal .panel-body p:last-child {
   left: 0;
   background: var(--bg);
 }
-
 .mlb-grid th.mlb-season-col[data-picked="true"] {
   background: var(--accent-soft);
   box-shadow: inset 2px 0 0 var(--ink);
 }
-
 .mlb-season-btn {
   display: block;
   width: 100%;
@@ -5033,62 +3810,49 @@ dialog.info-modal .panel-body p:last-child {
   text-align: left;
   cursor: pointer;
 }
-
-/* `.games-table th button` (sort heads) is more specific than `.mlb-season-btn` and made the
-   season button an inline-flex row, so the year sat mid-line inside the coverage text. */
 .mlb-grid th .mlb-season-btn {
   display: block;
 }
-
 .mlb-season-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
 .mlb-season-btn[aria-pressed="true"] .mlb-season {
   font-weight: 600;
 }
-
 .mlb-season {
   display: block;
   font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
 }
-
 .mlb-season-coverage {
   display: block;
   color: var(--muted);
   font: var(--font-body);
   font-weight: 400;
 }
-
 .mlb-season-credit {
   display: block;
   color: var(--muted);
   font: var(--font-body);
   font-weight: 400;
 }
-
 .mlb-season-coverage[data-low="true"] {
   color: var(--game-playoff-text);
   font-weight: var(--weight-semibold);
 }
-
 .mlb-grid td.mlb-cell {
   vertical-align: top;
   text-align: left;
   min-width: 11em;
 }
-
 .mlb-cell-label {
   display: none;
 }
-
 .mlb-empty-mark,
 .mlb-cell-empty {
   color: var(--disabled);
 }
-
 .mlb-cell-btn {
   display: block;
   width: 100%;
@@ -5101,35 +3865,28 @@ dialog.info-modal .panel-body p:last-child {
   text-align: left;
   cursor: pointer;
 }
-
 .mlb-cell-btn:last-child {
   margin-bottom: 0;
 }
-
 .mlb-cell-btn:hover {
   background: var(--surface);
 }
-
 .mlb-cell-btn[aria-pressed="true"] {
   background: var(--accent-soft);
   box-shadow: inset 2px 0 0 var(--ink);
 }
-
 .mlb-cell-btn[aria-pressed="true"] .mlb-cell-league,
 .mlb-cell-btn[aria-pressed="true"] .booth-name {
   font-weight: 600;
 }
-
 .mlb-cell-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
 .mlb-cell-btn > span,
 .mlb-cell-booth {
   display: block;
 }
-
 .mlb-cell-btn > span.mlb-cell-head {
   display: flex;
   flex-wrap: wrap;
@@ -5137,13 +3894,9 @@ dialog.info-modal .panel-body p:last-child {
   gap: var(--space-xs);
   margin-bottom: var(--space-xs);
 }
-
 .mlb-cell-league {
   font-weight: var(--weight-semibold);
 }
-
-/* A booth line wraps as whole people (name + role pill) with the crew list's 4px row gap
-   (c6224c3), so a wrapped line's pills never touch the pills of the line above. */
 .mlb-cell-btn .mlb-cell-booth {
   display: flex;
   flex-wrap: wrap;
@@ -5151,47 +3904,34 @@ dialog.info-modal .panel-body p:last-child {
   row-gap: var(--space-xs);
   margin-bottom: var(--space-xs);
 }
-
-/* As a flex item the " / " would lose its spaces. */
 .mlb-cell-booth .booth-sep {
   white-space: pre;
 }
-
-/* A grouped booth lists several people per role (U3): the comma rides on the person before
-   it, so a wrapped line never starts with one, and keeps a word space after it. */
 .mlb-cell-booth .booth-comma {
   margin-right: 0.3em;
 }
-
 .mlb-no-crew {
   color: var(--muted);
   font: var(--font-body);
 }
-
-/* One block per series in a cell (U10): a small matchup head, then that series' booth lines,
-   with a hairline between two series of the same cell. */
 .mlb-series,
 .mlb-series-head {
   display: block;
 }
-
 .mlb-series-head {
   margin-bottom: 2px;
   color: var(--muted);
   font: 600 12px/1.4 var(--sans);
   font-variant-numeric: tabular-nums;
 }
-
 .mlb-series + .mlb-series {
   margin-top: var(--space-sm);
   padding-top: var(--space-sm);
   border-top: 1px solid var(--rule);
 }
-
 .mlb-cell-btn .mlb-series > .mlb-cell-booth:last-child {
   margin-bottom: 0;
 }
-
 @media (max-width: 480px) {
   .mlb-grid thead {
     position: absolute;
@@ -5200,7 +3940,6 @@ dialog.info-modal .panel-body p:last-child {
     overflow: hidden;
     clip-path: inset(50%);
   }
-
   .mlb-grid,
   .mlb-grid tbody,
   .mlb-grid tr,
@@ -5208,61 +3947,46 @@ dialog.info-modal .panel-body p:last-child {
   .mlb-grid td {
     display: block;
   }
-
   .mlb-grid tr {
     padding: var(--space-sm) 0;
     border-bottom: 1px solid var(--rule);
   }
-
   .mlb-grid {
     table-layout: auto;
   }
-
   .mlb-grid th.mlb-season-col {
     width: auto;
     min-width: 0;
     padding-bottom: var(--space-xs);
   }
-
   .mlb-grid td.mlb-cell {
     min-width: 0;
     padding-top: 0;
     padding-bottom: var(--space-xs);
     border: none;
   }
-
   .mlb-grid td.mlb-cell-empty {
     display: none;
   }
-
   .mlb-cell-label {
     display: block;
     color: var(--muted);
     font: var(--font-body);
     font-weight: var(--weight-semibold);
   }
-
   .mlb-cell-btn {
     min-height: 44px;
   }
 }
-
-/* The phone booth-table rule hides the pbp/analyst separator; the postseason cells keep it. */
 .mlb-cell-booth .booth-sep {
   display: inline;
 }
-
 .mlb-apple-table .rated-n {
   white-space: nowrap;
 }
-
-/* ---------- Crews tab (Phase 14, CFB-02..CFB-05) ---------- */
-
 #crews-panel {
   padding: var(--space-md) 0 var(--space-lg);
 }
-
-/* Mode switch and Per season sit left, 8px apart; the row keeps its height in every mode. */
 .crews-tools {
   display: flex;
   flex-wrap: wrap;
@@ -5271,17 +3995,13 @@ dialog.info-modal .panel-body p:last-child {
   min-height: 28px;
   margin-bottom: var(--space-md);
 }
-
 .crews-mode {
   margin-bottom: 0;
 }
-
-/* A fixed width per button, so a label never shifts the group. */
 .crews-mode button {
   width: 80px;
   padding: 0;
 }
-
 .crews-perseason-label {
   display: inline-flex;
   align-items: center;
@@ -5289,165 +4009,120 @@ dialog.info-modal .panel-body p:last-child {
   font: var(--font-body);
   cursor: pointer;
 }
-
 .crews-perseason {
   accent-color: var(--ink);
-  /* The UA gives a checkbox 13.33px; the type scale allows only 12/14/20/24. */
   font: inherit;
 }
-
 .crews-perseason:disabled,
 .crews-perseason-label:has(:disabled) {
   color: var(--muted);
   cursor: default;
 }
-
-/* Fixed layout with the UI-SPEC column widths; the Crew column takes the rest. */
 .crews-table {
   table-layout: fixed;
   min-width: 1088px;
 }
-
 .crews-table th.crews-chevron-cell {
   width: 40px;
 }
-
 .crews-table th.crews-col-season {
-  /* 96px, not the spec's 72: the 600-weight head plus its sort glyph needs 64px of content beside the 32px of padding. */
   width: 96px;
 }
-
 .crews-table th.crews-col-rank {
   width: 200px;
 }
-
 .crews-table th.crews-col-network {
   width: 128px;
 }
-
-/* NFL groups without a logo print a name ("NFL Network"); 144px keeps it whole beside its dot. */
 .nfl-crews-table .crews-table {
   min-width: 1104px;
 }
-
 .nfl-crews-table .crews-table th.crews-col-network {
   width: 144px;
 }
-
 .crews-table th.crews-col-games {
   width: 104px;
 }
-
 .crews-table th.crews-col-exc {
   width: 120px;
 }
-
 .crews-table th.crews-col-viewers {
   width: 176px;
 }
-
 .crews-table th.num {
   white-space: normal;
 }
-
 .crews-table td {
   vertical-align: top;
 }
-
-/* A head wraps inside its column (two lines at most) instead of spilling over the next one. */
 .crews-table th button {
   max-width: 100%;
   text-align: inherit;
 }
-
 .crews-sort-label {
   min-width: 0;
   white-space: normal;
 }
-
-/* Over a right-aligned number column the sort glyph follows the label's last word, so it never
-   floats left of a wrapped label. Its box takes no inline width (the negative margin cancels
-   it), so the label keeps the numbers' right edge and the glyph hangs inside the cell's 12px
-   padding (so the last column never adds sideways scroll). */
 .crews-table th.num button {
   display: block;
   overflow: visible;
   text-align: right;
 }
-
 .crews-table th.num .crews-sort-label {
   display: inline;
 }
-
 .crews-table th.num .sort-glyph {
   width: 8px;
   margin-left: var(--space-xs);
   margin-right: calc(-8px - var(--space-xs));
 }
-
 .crews-table td.crews-name,
 .crews-table td.crews-rank {
   white-space: normal;
   word-break: normal;
 }
-
 .crews-table .sort-glyph {
   display: inline-block;
   width: 14px;
   text-align: center;
 }
-
 .crews-table .caption {
   font-size: 12px;
   line-height: 1.4;
   margin: 0;
 }
-
-/* A person row: the partner list is lighter by colour only (same size and weight). */
 .crews-partners {
   margin-left: var(--space-sm);
   color: var(--muted);
 }
-
 .crews-more-nets {
   margin-left: var(--space-xs);
 }
-
-/* A network name stays on one line and is cut with an ellipsis (the cell title lists them all). */
 .crews-network {
   white-space: nowrap;
 }
-
 .crews-network .net-mark {
   max-width: 100%;
   min-width: 0;
 }
-
 .crews-network.has-more .net-mark {
   max-width: calc(100% - 28px);
 }
-
-/* A wide logo shrinks inside its mark instead of overflowing it and covering the +N count
-   (14-10: ESPN2 read "5" for "+5"); the badge's fixed 20px height keeps its ratio via contain. */
 .crews-network .net-logo {
   min-width: 0;
   max-width: 100%;
   object-fit: contain;
   object-position: left center;
 }
-
 .crews-network .net-name {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
 .crews-season {
   font-variant-numeric: tabular-nums;
 }
-
-/* Tags are text notes, not pills: 12px, 4px side padding, 3px radius. */
 .crews-tag {
   display: inline-block;
   padding: 0 var(--space-xs);
@@ -5460,40 +4135,26 @@ dialog.info-modal .panel-body p:last-child {
   color: var(--muted);
   white-space: nowrap;
 }
-
 .crews-tag.is-dashed {
   border: 1px dashed var(--muted);
 }
-
-/* Under 8 figures: muted text, a faint diagonal hatch and the tag; the row stays listed. */
 .crews-table td.is-low-n {
   color: var(--muted);
   background-image: repeating-linear-gradient(135deg, rgba(0, 0, 0, 0.025) 0 1px, transparent 1px 6px);
 }
-
 [data-theme="dark"] .crews-table td.is-low-n {
   background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 6px);
 }
-
-/* Chevron: a CSS-border caret in a 28px square (44px on a phone); it turns down while the row is open. */
 .crews-table td.crews-chevron-cell,
 .crews-table th.crews-chevron-cell {
   padding: 0;
   text-align: left;
 }
-
-/* The caret sits on the first line of the row's text, its lowest point on that line's baseline
-   (user 2026-11-11), so it stays on line 1 when a name wraps. The baseline is 22.5px below the
-   row top (8px pad, 1.6px half-leading, Roboto's ascent). The caret is an 8px square turned 45
-   degrees, so its lowest point is 5.66px below its centre, which therefore belongs at 16.84px.
-   The 28px button starts 4.5px down (centre 18.5px), so the caret moves up 1.66px inside it; the
-   phone's 44px button (centre 22.5px) moves it 5.66px. */
 .crews-chevron {
   --caret-dy: -1.66px;
   margin-left: 6px;
   margin-top: 4px;
 }
-
 .crews-chevron {
   width: 28px;
   height: 28px;
@@ -5505,7 +4166,6 @@ dialog.info-modal .panel-body p:last-child {
   align-items: center;
   justify-content: center;
 }
-
 .crews-chevron::before {
   content: "";
   width: 6px;
@@ -5514,50 +4174,37 @@ dialog.info-modal .panel-body p:last-child {
   border-bottom: 2px solid var(--muted);
   transform: translateY(var(--caret-dy, 0)) rotate(-45deg);
 }
-
 .crews-chevron:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
-
 .crews-row[aria-expanded="true"] .crews-chevron::before {
   transform: translateY(var(--caret-dy, 0)) rotate(45deg);
 }
-
 .crews-row {
   cursor: pointer;
 }
-
 .crews-table tbody tr.crews-row:hover {
   background: var(--surface);
 }
-
 .crews-table tbody tr.is-highlighted,
 .crews-table tbody tr.is-highlighted:hover {
   background: var(--accent-soft);
 }
-
 .crews-table tbody tr.is-picked,
 .crews-table tbody tr.is-picked:hover {
   background: var(--accent-soft);
 }
-
 .crews-table tbody tr.is-picked > .crews-chevron-cell {
   box-shadow: inset 2px 0 0 var(--ink);
 }
-
 .crews-table tbody tr.is-picked .crews-person-name {
   font-weight: 600;
 }
-
 .crews-row:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
-
-/* The filter button after a row's names. A click on the row opens its games; this button picks
-   the crew. It keeps its box at all times (nothing shifts) but shows only on the row's hover or
-   focus, or while it is the active pick; a touch screen, with no hover, always shows it. */
 .crews-pick {
   display: inline-flex;
   align-items: center;
@@ -5575,15 +4222,10 @@ dialog.info-modal .panel-body p:last-child {
   opacity: 0;
   position: relative;
 }
-
-/* The drawn button stays 24 x 20 everywhere, so it never makes the names' first line taller
-   (a 44px box there pushed the name 12px below its row's other cells on a phone). A touch
-   pointer gets a 44 x 44 hit area from this invisible layer instead. */
 .crews-table .crews-pick {
   min-width: 0;
   min-height: 0;
 }
-
 @media (any-pointer: coarse) {
   .crews-pick::after {
     content: "";
@@ -5595,39 +4237,31 @@ dialog.info-modal .panel-body p:last-child {
     transform: translate(-50%, -50%);
   }
 }
-
 .crews-row:hover .crews-pick,
 .crews-row:focus-within .crews-pick,
 .crews-pick[aria-pressed="true"] {
   opacity: 1;
 }
-
-/* Any touch pointer (a phone, or a touch-screen laptop that also reports hover) always shows
-   the button, so a tap never lands on an invisible one. */
 @media (any-pointer: coarse) {
   .crews-pick {
     opacity: 1;
   }
 }
-
 .crews-pick:hover {
   border-color: var(--rule-strong);
   color: var(--ink);
   background: var(--bg);
 }
-
 .crews-pick[aria-pressed="true"] {
   border-color: var(--ink);
   color: var(--ink);
   background: var(--bg);
 }
-
 .crews-pick:focus-visible {
   opacity: 1;
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
-
 .crews-more {
   display: block;
   margin-top: var(--space-md);
@@ -5640,37 +4274,29 @@ dialog.info-modal .panel-body p:last-child {
   font: var(--font-body);
   cursor: pointer;
 }
-
 .crews-more:hover {
   background: var(--surface);
 }
-
 .crews-more:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
-/* Notes sit 16px below the table, 8px apart. */
 #crews-panel > .caption {
   margin: var(--space-sm) 0 0;
   font-size: 12px;
   line-height: 1.4;
 }
-
 #crews-panel > .crews-count {
   margin-top: var(--space-md);
 }
-
 .crews-credits {
   margin-top: var(--space-sm);
 }
-
 .crews-credits .caption {
   margin: var(--space-sm) 0 0;
   font-size: 12px;
   line-height: 1.4;
 }
-
 .crews-empty {
   position: static;
   align-items: flex-start;
@@ -5680,16 +4306,12 @@ dialog.info-modal .panel-body p:last-child {
   min-height: 320px;
   justify-content: flex-start;
 }
-
 .crews-empty p {
   margin: 0 0 var(--space-xs);
 }
-
 .crews-empty .season-empty-title {
   font-weight: 600;
 }
-
-/* Expanded row (D-14, D-15): a full-width sub-row on the surface fill between two hairlines. */
 .crews-table > tbody > tr.crews-expanded > td {
   padding: 0;
   background: var(--surface);
@@ -5697,223 +4319,162 @@ dialog.info-modal .panel-body p:last-child {
   border-bottom: 1px solid var(--rule);
   white-space: normal;
 }
-
-/* The inner box starts at the names' column (past the 40px chevron column), so "Worked with",
-   the game list and its "View more" line up under the names; the list's columns are then
-   placed under the row table's by crews-table.js. */
 .crews-expanded-inner {
   box-sizing: border-box;
   padding: var(--space-md) 0 var(--space-md) 40px;
   width: 100%;
 }
-
 .crews-expanded-inner > .crews-worked-label,
 .crews-expanded-inner > .crews-worked {
   padding-left: var(--space-md);
 }
-
 .crews-worked-label {
   margin: 0 0 var(--space-xs);
   font-weight: var(--weight-semibold);
 }
-
 .crews-worked {
   margin: 0 0 var(--space-md);
   color: var(--ink);
 }
-
 .crews-worked-count {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-
-/* The game list: the same typeset table as Matched games, on the sub-row's fill. */
 .crews-games {
   table-layout: auto;
   width: 100%;
   background: transparent;
 }
-
-/* Once crews-table.js has sized its columns, the list keeps them exactly. */
 .crews-games.is-aligned {
   table-layout: fixed;
 }
-
 .crews-games.is-aligned td.crews-game-matchup {
   overflow-wrap: anywhere;
 }
-
-/* While crews-table.js measures the widest matchup, each one sits on one line. */
 .crews-games.is-measuring td.crews-game-matchup {
   white-space: nowrap;
 }
-
-/* Rivalry, bowl, playoff, title-game and ranked marks: one 16px row of icons, 4px apart, in
-   the narrow column before Date. Each icon keeps the colour it has in the tooltip and panel. */
 .crews-games th.crews-gcol-marks,
 .crews-games td.crews-game-marks {
   padding-left: var(--space-xs);
   padding-right: var(--space-xs);
 }
-
 .crews-marks {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
   height: calc(1.4em);
 }
-
 .crews-mark {
   display: inline-flex;
   align-items: center;
   line-height: 0;
 }
-
 .crews-mark .game-type-icon {
   width: 16px;
   height: 16px;
   vertical-align: 0;
 }
-
 .crews-mark .game-type-icon + .game-type-icon {
   margin-left: 0;
 }
-
-/* The star's centre sits low in its box (y 54 of 100), so it rises 1px to sit level with the
-   other icons. */
 .crews-mark .rk-badge {
   position: relative;
   top: -1px;
   height: 16px;
   color: var(--ink);
 }
-
 .crews-mark .title-mark {
   display: block;
   width: 12px;
   height: 16px;
 }
-
-/* The final score, away first as in the matchup: on CFB after the marks and before Date, on NFL
-   right after the date (user 2026-11-11). An overtime
-   game adds "OT" / "2OT" in muted ink. Tabular digits keep the dash in one place down the list. */
 .crews-games td.crews-game-score {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-
 .crews-games .crews-game-ot {
   color: var(--muted);
   font-size: 12px;
 }
-
-/* A person row's game: the rest of the booth follows the matchup (after a real space), muted,
-   as the row's partners do. MLB keeps its own Crew cell, also muted. */
 .crews-games .crews-game-crew {
   color: var(--muted);
 }
-
 .crews-games span.crews-game-crew {
   margin-left: var(--space-xs);
 }
-
-/* An ISO date is 72px wide; a 4px right pad keeps it inside the narrowest slot it gets (96px under
-   Season), with the column gap still before the network logo. */
 .crews-games.is-aligned td.crews-game-date {
   padding-right: var(--space-xs);
   white-space: nowrap;
 }
-
 .crews-games td,
 .crews-games th {
   vertical-align: top;
 }
-
-/* The Viewers head stays on one line (the shared Crews head rule lets numeric heads wrap). */
 .crews-table .crews-games th.num {
   white-space: nowrap;
 }
-
 .crews-games tbody tr:last-child td {
   border-bottom: none;
 }
-
 .crews-games td.crews-game-matchup {
   white-space: normal;
 }
-
 .crews-games td .caption {
   display: block;
   margin: 0;
 }
-
 .crews-games .crews-source {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.4;
 }
-
 .crews-game {
   cursor: pointer;
 }
-
 .crews-game:hover {
   background: var(--bg);
 }
-
 .crews-game:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
-
 .crews-games-more {
   margin-top: var(--space-md);
 }
-
 @media (max-width: 480px) {
-  /* The sub-row keeps the scroller's visible width and sticks to its left edge. */
   .crews-expanded-inner {
     position: sticky;
     left: 0;
     width: var(--crews-scroll-w, 100%);
     padding: var(--space-md);
   }
-
   .crews-expanded-inner > .crews-worked-label,
   .crews-expanded-inner > .crews-worked {
     padding-left: 0;
   }
-
   .crews-chevron {
     --caret-dy: -5.66px;
     margin-top: 0;
   }
-
-  /* On a phone the rest of the booth gets its own line under the matchup. */
   .crews-games span.crews-game-crew {
     display: block;
     margin-left: 0;
     font-size: 12px;
   }
-
   .crews-games-more {
     width: 100%;
   }
-
-  /* The sub-row's cell is not a pinned column: it keeps the surface fill and scrolls with the table. */
   .table-scroll .crews-table > tbody > tr.crews-expanded > td:first-child {
     position: static;
     border-right: none;
     background-color: var(--surface);
   }
-
-  /* Game items stack: matchup and its marks on line 1; date, logo and viewers on line 2. */
   .table-scroll .games-table.crews-games {
     display: block;
     width: 100%;
     min-width: 0;
   }
-
   .crews-games thead {
     position: absolute;
     width: 1px;
@@ -5921,11 +4482,9 @@ dialog.info-modal .panel-body p:last-child {
     overflow: hidden;
     clip: rect(0 0 0 0);
   }
-
   .crews-games tbody {
     display: block;
   }
-
   .table-scroll .crews-games tbody tr.crews-game {
     display: grid;
     grid-template-columns: auto auto 1fr auto;
@@ -5939,17 +4498,14 @@ dialog.info-modal .panel-body p:last-child {
     padding: var(--space-sm) 0;
     border-bottom: 1px solid var(--rule);
   }
-
   .table-scroll .crews-games tbody tr.crews-game:last-child {
     border-bottom: none;
   }
-
   .table-scroll .games-table.crews-games tr > :first-child {
     position: static;
     border-right: none;
     background-color: transparent;
   }
-
   .table-scroll .games-table.crews-games td {
     display: block;
     height: auto;
@@ -5961,52 +4517,37 @@ dialog.info-modal .panel-body p:last-child {
     line-height: 1.4;
     color: var(--muted);
   }
-
   .table-scroll .games-table.crews-games td.crews-game-matchup {
     grid-area: matchup;
     font-size: 14px;
     color: var(--ink);
   }
-
   .table-scroll .games-table.crews-games td.crews-game-date {
     grid-area: date;
   }
-
   .table-scroll .games-table.crews-games td.crews-game-network {
     grid-area: network;
   }
-
-  /* MLB's Crew cell takes the full-width last line (CFB names the booth inside the matchup). */
   .table-scroll .games-table.crews-games td.crews-game-crew {
     grid-area: crew;
   }
-
   .table-scroll .games-table.crews-games td.crews-game-marks {
     grid-area: marks;
     justify-self: end;
     align-self: start;
   }
-
   .table-scroll .games-table.crews-games td.crews-game-marks:empty {
     display: none;
   }
-
   .table-scroll .games-table.crews-games td.crews-game-score {
     grid-area: score;
   }
-
   .table-scroll .games-table.crews-games td.crews-game-score:empty {
     display: none;
   }
-
   .table-scroll .games-table.crews-games td.crews-game-viewers {
     grid-area: viewers;
   }
-
-  /* Game items with excitement carry it on its own line under line 2 (line 2 has no room left
-     at 360px), labeled since the heads are hidden. A CFB or NFL item with a final score opens
-     that line with the score; MLB items (no score cell) and unscored items start it with
-     excitement. */
   .table-scroll .crews-games tbody tr.crews-game.has-exc {
     grid-template-areas:
       "matchup matchup matchup marks"
@@ -6014,7 +4555,6 @@ dialog.info-modal .panel-body p:last-child {
       "exc exc exc exc"
       "crew crew crew crew";
   }
-
   .table-scroll .crews-games tbody tr.crews-game.has-exc:has(> td.crews-game-score:not(:empty)) {
     grid-template-areas:
       "matchup matchup matchup marks"
@@ -6022,118 +4562,90 @@ dialog.info-modal .panel-body p:last-child {
       "score exc exc exc"
       "crew crew crew crew";
   }
-
   .table-scroll .games-table.crews-games td.crews-game-exc {
     grid-area: exc;
   }
-
   .table-scroll .games-table.crews-games td.crews-game-exc:empty {
     display: none;
   }
-
   .crews-games td.crews-game-exc::after {
     content: " excitement";
   }
-
   .crews-games td.crews-game-network::before,
   .crews-games td.crews-game-viewers::before {
     content: "\00b7";
     margin-right: var(--space-sm);
   }
-
   .crews-games td .caption {
     display: inline;
     white-space: nowrap;
   }
-
   .crews-games td.crews-game-network {
     display: flex;
     align-items: center;
   }
 }
-
 @media (max-width: 480px) {
-  /* Two reserved rows (mode switch, Per season) so nothing shifts between modes. */
   .crews-tools {
     flex-direction: column;
     align-items: flex-start;
     min-height: 80px;
   }
-
   .crews-mode button {
     min-width: 0;
   }
-
   .crews-chevron {
     width: 44px;
     height: 44px;
     margin-left: 0;
   }
-
-  /* Phone widths: chevron 44, Crew 148, Rank 96 (Crew mode), Network 96, Games 80,
-     Excitement 88, Viewers 120, and 72 more for Season. */
   .table-scroll .games-table.crews-table {
     table-layout: fixed;
     width: 576px;
     min-width: 576px;
   }
-
   .table-scroll .games-table.crews-table.crews-table--crew {
     width: 672px;
     min-width: 672px;
   }
-
   .table-scroll .games-table.crews-table.has-season {
     width: 648px;
     min-width: 648px;
   }
-
   .table-scroll .games-table.crews-table.crews-table--crew.has-season {
     width: 744px;
     min-width: 744px;
   }
-
   .crews-table th.crews-chevron-cell {
     width: 44px;
   }
-
   .crews-table th.crews-col-crew {
     width: 148px;
   }
-
   .crews-table th.crews-col-season {
     width: 96px;
   }
-
   .crews-table th.crews-col-rank,
   .crews-table th.crews-col-network {
     width: 96px;
   }
-
   .crews-table th.crews-col-games {
     width: 80px;
   }
-
-  /* "excitement" plus its sort glyph needs 100px; at 88px the glyph wrapped under the label. */
   .crews-table th.crews-col-exc {
     width: 100px;
   }
-
   .crews-table th.crews-col-viewers {
     width: 120px;
   }
-
   .table-scroll .games-table td.crews-chevron-cell,
   .table-scroll .games-table th.crews-chevron-cell {
     padding: 0;
   }
-
-  /* The Crew or Person column is pinned beside the chevron; the chevron keeps no divider. */
   .table-scroll .crews-table > tbody > tr > :first-child,
   .table-scroll .crews-table > thead > tr > :first-child {
     border-right: none;
   }
-
   .table-scroll .crews-table > tbody > tr > :nth-child(2),
   .table-scroll .crews-table > thead > tr > :nth-child(2) {
     position: sticky;
@@ -6142,68 +4654,51 @@ dialog.info-modal .panel-body p:last-child {
     background-color: var(--bg);
     border-right: 1px solid var(--rule-strong);
   }
-
   .table-scroll .crews-table thead tr > :nth-child(2) {
     background-color: var(--surface);
   }
-
   .table-scroll .crews-table tbody tr:hover > :nth-child(2) {
     background-color: var(--surface);
   }
-
   .table-scroll .crews-table tbody tr.is-picked > :nth-child(-n + 2),
   .table-scroll .crews-table tbody tr.is-highlighted > :nth-child(-n + 2) {
     background-image: linear-gradient(var(--accent-soft), var(--accent-soft));
   }
-
-  /* The narrow figure columns put an n < 8 tag under its figure, right-aligned. */
   .crews-table td.num .crews-tag {
     display: block;
     width: fit-content;
     margin: 2px 0 0 auto;
   }
-
   .crews-more {
     width: 100%;
     min-height: 44px;
   }
 }
-
-/* ---------- MLB Apple crews (Phase 16-06): the shared Crews table with MLB columns ---------- */
-
 .crews-table.is-mlb {
   min-width: 1280px;
 }
-
 .crews-table.is-mlb th.crews-col-position {
   width: 128px;
 }
-
 .crews-table.is-mlb th.crews-col-booth {
   min-width: 320px;
 }
-
 .crews-table.is-mlb th.crews-col-network {
   width: 128px;
 }
-
 .crews-table.is-mlb th.crews-col-games {
   width: 88px;
 }
-
 .crews-table.is-mlb th.crews-col-listed {
   width: 128px;
 }
-
 .crews-table.is-mlb th.crews-col-stakes,
 .crews-table.is-mlb th.crews-col-excitement {
   width: 144px;
 }
-
 .crews-table.is-mlb th.crews-col-prior {
   width: 160px;
 }
-
 .rank-pill {
   display: inline-flex;
   align-items: center;
@@ -6215,23 +4710,19 @@ dialog.info-modal .panel-body p:last-child {
   font-weight: 600;
   line-height: 1;
 }
-
 .rank-pill[data-rank="lead"] {
   background: var(--pill-gold-fill);
   color: var(--pill-gold-ink);
   border-color: var(--pill-gold-edge);
 }
-
 .rank-pill[data-rank="2"] {
   background: var(--pill-silver-fill);
   color: var(--pill-silver-ink);
   border-color: var(--pill-silver-edge);
 }
-
 .crews-with {
   color: var(--muted);
 }
-
 .more-names {
   display: inline-block;
   min-height: 24px;
@@ -6246,18 +4737,14 @@ dialog.info-modal .panel-body p:last-child {
   cursor: pointer;
   vertical-align: baseline;
 }
-
 .more-names:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-
 .crews-table.is-mlb td.crews-name {
   position: relative;
 }
-
 .more-names-pop {
-  /* Placed from the button's rect in apple.js, outside the table scroller (never clipped). */
   position: fixed;
   z-index: 30;
   left: 0;
@@ -6270,163 +4757,120 @@ dialog.info-modal .panel-body p:last-child {
   font-size: 12px;
   line-height: 1.4;
 }
-
 .more-names-pop p {
   margin: 0;
 }
-
 .mlb-analysts {
   margin: 0 0 var(--space-sm);
   font-size: 14px;
   line-height: 1.5;
 }
-
 .mlb-analysts .mlb-analyst-n {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-
 .crews-table .crews-game-date {
   white-space: nowrap;
 }
-
 .crews-table .crews-game-crew {
   color: var(--muted);
 }
-
 @media (max-width: 480px) {
   .table-scroll .games-table.crews-table.is-mlb {
     width: 928px;
     min-width: 928px;
   }
-
   .crews-table.is-mlb th.crews-col-position {
     width: 88px;
   }
-
   .crews-table.is-mlb th.crews-col-booth {
     width: 148px;
     min-width: 148px;
   }
-
   .crews-table.is-mlb th.crews-col-network {
     width: 96px;
   }
-
   .crews-table.is-mlb th.crews-col-games {
     width: 80px;
   }
-
   .crews-table.is-mlb th.crews-col-listed {
     width: 104px;
   }
-
   .crews-table.is-mlb th.crews-col-stakes,
   .crews-table.is-mlb th.crews-col-excitement {
     width: 128px;
   }
-
   .crews-table.is-mlb th.crews-col-prior {
     width: 112px;
   }
 }
-
-/* ---------- NFL Crews (Phase 15-09): the shared Crews table with NFL columns ---------- */
-
-/* Raw and Adjusted: fixed-width buttons, so the label never shifts the group. */
 .nfl-crews-values button {
   width: 80px;
   padding: 0;
 }
-
-/* Booth takes the rest (320px minimum); the other columns keep the UI-SPEC widths. */
 .crews-table.is-nfl {
   min-width: 1208px;
 }
-
 .crews-table.is-nfl.has-season {
   min-width: 1304px;
 }
-
 .crews-table th.crews-col-margin {
   width: 120px;
 }
-
 .nfl-crews-table > .caption {
   margin: var(--space-sm) 0 0;
   font-size: 12px;
   line-height: 1.4;
 }
-
 .nfl-crews-table > .crews-count {
   margin-top: var(--space-md);
 }
-
 .crews-table tbody tr.crews-row.is-hover:not(.is-picked) {
   background: var(--surface);
 }
-
-/* The measure row sits 16px under the Showing note and 8px above the chart. */
 .nfl-crews-chart-block {
   margin-top: var(--space-md);
 }
-
 .nfl-crews-measure {
   display: inline-flex;
   min-height: 28px;
   margin-bottom: var(--space-sm);
 }
-
 .nfl-crews-measure button {
   min-height: 28px;
 }
-
 .nfl-crews-chart-caption {
   margin: var(--space-sm) 0 0;
   font-size: 12px;
   line-height: 1.4;
 }
-
 .nfl-crews-notes {
   margin-top: var(--space-sm);
 }
-
 .nfl-crews-notes .caption {
   margin: var(--space-sm) 0 0;
   font-size: 12px;
   line-height: 1.4;
 }
-
 @media (max-width: 480px) {
-  /* Phone widths: chevron 44, Booth 148, Rank 96, Network 96, Games 80, Avg margin 88,
-     Avg excitement 100, Avg viewers 120, and 96 more for Season. */
   .table-scroll .games-table.crews-table.is-nfl {
     width: 772px;
     min-width: 772px;
   }
-
   .table-scroll .games-table.crews-table.is-nfl.has-season {
     width: 868px;
     min-width: 868px;
   }
-
   .crews-table th.crews-col-booth {
     width: 148px;
   }
-
   .crews-table th.crews-col-margin {
     width: 88px;
   }
-
   .nfl-crews-values button {
     width: 72px;
   }
 }
-
-/* ---------- Phase 13 shared components (modules, marks, chips) ---------- */
-
-/* T3: the lightest rule, no radius, no shadow ([Ben] module-border rule); 20px/24px padding,
-   16px at 480px and under (the phone block below), 32px between modules. */
 .module {
   border: 1px solid var(--rule);
   border-radius: 0;
@@ -6435,7 +4879,6 @@ dialog.info-modal .panel-body p:last-child {
   padding: 20px var(--space-lg);
   margin: 0 0 var(--space-xl);
 }
-
 .module-head {
   display: flex;
   flex-wrap: wrap;
@@ -6444,14 +4887,11 @@ dialog.info-modal .panel-body p:last-child {
   gap: var(--space-sm) var(--space-md);
   margin-bottom: var(--space-md);
 }
-
 .module-title {
   align-self: baseline;
   font: var(--font-heading);
   margin: 0;
 }
-
-/* The subtitle sits on the title's baseline, not centred on its taller line box. */
 .module-subtitle {
   align-self: baseline;
   flex: 1 1 0;
@@ -6459,13 +4899,10 @@ dialog.info-modal .panel-body p:last-child {
   margin: 0;
   font: var(--font-body);
   color: var(--muted);
-  /* One line always: a wrapped hint would push the chart down (04.18 D-09). The
-     full text is the element's title. */
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
 .module-tools {
   display: flex;
   flex-wrap: wrap;
@@ -6473,7 +4910,6 @@ dialog.info-modal .panel-body p:last-child {
   gap: var(--space-sm);
   margin-left: auto;
 }
-
 .reset-zoom {
   min-height: 28px;
   padding: 0 var(--space-md);
@@ -6484,13 +4920,10 @@ dialog.info-modal .panel-body p:last-child {
   border-radius: 4px;
   cursor: pointer;
 }
-
 .reset-zoom[aria-disabled="true"] {
   color: var(--disabled);
   cursor: default;
 }
-
-/* Legend chip family dot. */
 .legend-chip .legend-dot {
   flex: none;
   display: inline-block;
@@ -6502,25 +4935,18 @@ dialog.info-modal .panel-body p:last-child {
   background: var(--mark, currentColor);
   margin-right: var(--space-sm);
 }
-
-/* Network marks: a logo (or the dot-and-name fallback) beside the name. */
 .net-marks {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-sm);
 }
-
 .net-mark {
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
-  /* An inline-flex box sits on the text baseline by its logo's bottom edge, which lifts the logo
-     2-5px above a one-line row's centre; middle centres it on the text instead (user
-     2026-11-13). The multi-lane This weekend row heads are flex columns and keep their top. */
   vertical-align: middle;
 }
-
 .net-dot {
   display: inline-block;
   width: 8px;
@@ -6528,149 +4954,93 @@ dialog.info-modal .panel-body p:last-child {
   border-radius: 50%;
   flex: none;
 }
-
 .net-logo {
   display: inline-block;
   vertical-align: middle;
 }
-
-/* A 20px badge inside a 19.6px table line box must not grow the row. */
 .net-logo--badge {
   height: 20px;
   margin-block: -2px;
 }
-
-/* The Mountain West network mark is drawn 24px high (its brand guide's minimum size); the
-   negative margin keeps it from growing the row. */
 .net-logo--tall {
   height: 24px;
   margin-block: -4px;
 }
-
 .net-name {
   font: var(--font-body);
 }
-
 table tbody tr:hover {
   background: var(--surface);
 }
-
-/* Matched table row (accent use 3): soft fill and a 2px ink marker. */
 tr.is-matched {
   background: var(--accent-soft);
 }
-
 tr.is-matched > :first-child {
   box-shadow: inset 2px 0 0 var(--ink);
 }
-
-
-/* CFB chart module: a flex column so the phone `order` rules (legend row and
-   captions below the chart) keep working now that they sit inside the module. */
 #chart-module {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
-
 #chart-module > .module-head .module-title:empty {
   display: none;
 }
-
 @media (max-width: 480px) {
-  /* UI-SPEC spacing exceptions: 12px phone module inner padding. */
-  .module {
-    padding: 12px;
-  }
-
   .module-tools {
     width: 100%;
     margin-left: 0;
   }
-
   .module-subtitle {
     flex-basis: 100%;
-    /* The subtitle owns a full row here, so an empty one (Scatter) must keep the
-       row a one-line hint (Map) fills, or the chart panel jumps a line on tab change. */
     min-height: 21px;
   }
-
   #chart-tools > #chart-controls {
     width: 100%;
   }
-
-  /* This weekend has no axis toggles or zoom; the empty tools row would hold a 28px reserved
-     line plus margins between the subtitle and the day tabs (18-UI-REVIEW item 10). */
   #chart-module[data-view="weekend"] #chart-tools {
     display: none;
   }
 }
-
-/* ---------- Phone tables (13-14; 13-UI-SPEC "Phone" items 1-3) ---------- */
-
 @media (max-width: 480px) {
-  /* T3: modules take 16px padding all round on a phone, so the plot keeps its width. */
   .module {
     padding: var(--space-md);
   }
-
   #toolbar,
   #nfl-toolbar {
     padding-inline: var(--space-md);
   }
-
-  /* Header: Methodology and Coverage are in the footer nav, so the title, sport switch
-     and theme slot share the row. */
   .header-links {
     display: none;
   }
-
   .site-header,
   #topbar {
     padding-inline: var(--space-md);
   }
-
-  /* 13-14: at 390px "The Broadcast Ledger" at the 27px display size plus the
-     sport switch (141px at 8px button padding) and the theme slot cannot share one
-     row in 358px, and dropping "The" alone still left it 11px over. The title drops to
-     20px on phone (177px, "The" kept) and the switch buttons lose half their side
-     padding; the 360px-and-under grid switch below keeps its own row. */
   .site-title {
     font-size: 20px;
     white-space: nowrap;
   }
-
   #sport-switch button {
     padding-inline: var(--space-sm);
   }
-
   #theme-slot {
     margin-left: var(--space-sm);
     top: 0;
   }
-
-  /* The phone-wide button rule would grow the toggle to 44px; the visual stays 32px and
-     the ::after below carries the 44px hit area. */
   .theme-toggle {
     min-width: 0;
     min-height: 0;
   }
-
-  /* With no sport switch to push it, the slot takes the free space itself; so does the
-     static pages' header (methodology, coverage), which has no #topbar. */
   #topbar:not(:has(#sport-switch)) #theme-slot,
   .site-header #theme-slot {
     margin-left: auto;
   }
-
   .theme-toggle::after {
     content: "";
     position: absolute;
     inset: -6px;
   }
-
-  /* Scroll cue label: a fixed-height slot in the module header, so showing or hiding it
-     never moves the table below. */
   .swipe-cue {
     display: none;
     flex: 0 0 100%;
@@ -6682,36 +5052,27 @@ tr.is-matched > :first-child {
     color: var(--muted);
     text-align: right;
   }
-
   .swipe-cue.is-slot {
     display: block;
   }
-
   .swipe-cue.is-idle {
     visibility: hidden;
   }
-
   .module-head:has(> .swipe-cue.is-slot) {
     row-gap: 0;
   }
-
   .nfl-games > .module-head {
     min-height: 0;
     margin-bottom: 0;
   }
-
-  /* 24px fades at the scroller edges, only while content remains in that direction
-     (a mask over the module's own --bg, so the fade needs no overlay element). */
   .table-scroll.has-more-right {
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
     mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
   }
-
   .table-scroll.has-more-left {
     -webkit-mask-image: linear-gradient(to right, #000 var(--pin-w, 0px), transparent var(--pin-w, 0px), #000 calc(var(--pin-w, 0px) + 24px));
     mask-image: linear-gradient(to right, #000 var(--pin-w, 0px), transparent var(--pin-w, 0px), #000 calc(var(--pin-w, 0px) + 24px));
   }
-
   .table-scroll.has-more-left.has-more-right {
     -webkit-mask-image:
       linear-gradient(to right, #000 var(--pin-w, 0px), transparent var(--pin-w, 0px), #000 calc(var(--pin-w, 0px) + 24px)),
@@ -6722,18 +5083,13 @@ tr.is-matched > :first-child {
     -webkit-mask-composite: source-in;
     mask-composite: intersect;
   }
-
-  /* Identity column pinned: sticky left, a 1px strong divider, its own opaque fill. */
   .table-scroll .games-table th,
   .table-scroll .games-table td {
     padding: 8px 12px;
   }
-
-  /* The 8px cell padding alone would leave a whole-row click target under 44px. */
   .table-scroll .games-table tr.row-link > td {
     height: 44px;
   }
-
   .table-scroll .games-table tr > :first-child {
     position: sticky;
     left: 0;
@@ -6741,52 +5097,35 @@ tr.is-matched > :first-child {
     background-color: var(--bg);
     border-right: 1px solid var(--rule-strong);
   }
-
   .table-scroll .games-table thead tr > :first-child {
     background-color: var(--surface);
   }
-
-  /* A grouped head's second row starts under the rowspanned identity cell, so its first
-     cell is a data header, not the pinned column (NFL season table, Phase 17.1). */
   .table-scroll .games-table thead tr:nth-child(2) > :first-child {
     position: static;
     border-right: 0;
     background-color: transparent;
   }
-
   .table-scroll .games-table tbody tr:hover > :first-child {
     background-color: var(--surface);
   }
-
   .table-scroll .games-table tr.is-matched > :first-child {
     background-image: linear-gradient(var(--accent-soft), var(--accent-soft));
   }
-
-  /* The CFB and NFL/MLB matched tables outgrow 360px; they scroll inside the module. */
   .table-scroll .games-table {
     width: max-content;
     min-width: 100%;
   }
-
-  /* MLB Postseason booths: the stacked-by-season grid gives way to the phone twin, one
-     row per season, round and league with a merged 96px pinned column. */
   .mlb-grid-wrap {
     display: none;
   }
-
   .mlb-grid {
     display: none;
   }
-
-  /* Fixed layout: the 96px merged column and the Booths column share the module's width
-     exactly, so a long booth line wraps instead of widening the table past its wrap (U10). */
   .mlb-phone-grid {
     display: table;
     table-layout: fixed;
     width: 100%;
   }
-
-  /* The page scrolls here, so the twin's header sticks to the viewport (no inner scroller). */
   .mlb-phone-grid thead th {
     position: sticky;
     top: 0;
@@ -6795,26 +5134,21 @@ tr.is-matched > :first-child {
     padding: 8px 12px;
     box-shadow: inset 0 -1px 0 var(--rule-strong);
   }
-
   .mlb-phone-grid td {
     padding: 8px 12px;
   }
-
   .mlb-phone-grid tbody tr > th.mlb-merged-col {
     background: var(--bg);
   }
-
   .mlb-season-btn {
     display: inline;
     min-height: 44px;
   }
-
   .mlb-phone-grid th.mlb-merged-col,
   .mlb-phone-grid td.mlb-booths-col {
     vertical-align: top;
     text-align: left;
   }
-
   .mlb-phone-grid th.mlb-merged-col {
     box-sizing: border-box;
     width: 96px;
@@ -6826,13 +5160,9 @@ tr.is-matched > :first-child {
     z-index: 1;
     background: var(--bg);
   }
-
-  /* The header's merged cell matches the rule above too; without this its z-index fell to 1 and
-     the body's pinned season cells scrolled over it, hiding "Season and round". */
   .mlb-phone-grid thead th.mlb-merged-col {
     z-index: 3;
   }
-
   .mlb-merged-line {
     display: block;
     min-height: 1.4em;
@@ -6840,65 +5170,48 @@ tr.is-matched > :first-child {
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
   }
-
   .mlb-merged-league {
     color: var(--muted);
     font-weight: 400;
   }
-
-  /* Each season's coverage line and Wikipedia credit (RT-13), listed under the twin. */
   .mlb-phone-season-notes {
     display: block;
     margin: 12px 0 0;
     padding: 0;
     list-style: none;
   }
-
   .mlb-phone-season-notes li + li {
     margin-top: 8px;
   }
-
   .mlb-phone-grid td.mlb-booths-col {
     white-space: normal;
   }
-
-  /* 4px side padding (8px on desktop) keeps the longest real booth person (name, pill and
-     comma) on one line in the 220px Booths column at 390px. */
   .mlb-phone-grid .mlb-cell-btn {
     min-width: 0;
     padding-inline: var(--space-xs);
   }
-
-  /* A person stays whole (name, pill and comma together); only a name longer than the whole
-     column wraps, inside the name itself. */
   .mlb-phone-grid .mlb-cell-booth .name-with-roles {
     min-width: 0;
   }
-
   .mlb-phone-grid .mlb-cell-booth .booth-name {
     white-space: normal;
     overflow-wrap: anywhere;
   }
-
   .mlb-booth-more {
     display: block;
     color: var(--muted);
     font: var(--font-body);
   }
 }
-
 .mlb-booth-more {
   display: block;
 }
-
 @media (min-width: 361px) and (max-width: 480px) {
   #topbar:has(#sport-switch) {
     flex-wrap: nowrap;
     align-items: center;
   }
 }
-
-/* NFL Raw reason bar (15-04, D-06): reserves 56px (96px on phones) and grows rather than clips; spaceless when hidden. */
 .nfl-reason-bar {
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -6909,12 +5222,9 @@ tr.is-matched > :first-child {
   box-sizing: border-box;
   min-height: 56px;
 }
-
 .nfl-reason-bar[hidden] {
   display: none;
 }
-
-/* NFL Viewership window key (15-04): solid and dashed line swatches. */
 .nfl-window-key {
   list-style: none;
   margin: 0 0 0 auto;
@@ -6923,7 +5233,6 @@ tr.is-matched > :first-child {
   gap: 16px;
   align-items: center;
 }
-
 .nfl-window-key li {
   display: flex;
   gap: 4px;
@@ -6931,27 +5240,20 @@ tr.is-matched > :first-child {
   font-size: 12px;
   color: var(--muted);
 }
-
 .nfl-window-key .swatch {
   width: 24px;
   height: 2px;
   background: var(--ink);
 }
-
 .nfl-window-key .swatch.is-dashed {
   background: repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 8px);
 }
-
-/* Space kept so the chips do not move when the key is not shown. */
 .nfl-window-key.is-reserved {
   visibility: hidden;
 }
-
-/* Viewership subtitle row: its own full row after the title and tools. */
 .nfl-chart-module[data-view="viewership"] .module-head {
   flex-wrap: wrap;
 }
-
 .nfl-chart-module[data-view="viewership"] #nfl-chart-subtitle {
   flex-basis: 100%;
   order: 3;
@@ -6960,50 +5262,37 @@ tr.is-matched > :first-child {
   margin: 0;
   white-space: normal;
 }
-
 .nfl-chart-module[data-view="viewership"] #nfl-chart-subtitle a {
   color: var(--ink);
   text-decoration: underline;
 }
-
-/* The window sentence wraps to two lines below about 1000px, so the row reserves two lines
-   there; it then holds the same height with and without the sentence. */
 @media (width < 1000px) {
   .nfl-chart-module[data-view="viewership"] #nfl-chart-subtitle {
     min-height: 40px;
   }
 }
-
 @media (max-width: 480px) {
   .nfl-reason-bar {
     min-height: 96px;
   }
-
   .nfl-window-key {
     flex-basis: 100%;
     margin: 8px 0 0;
   }
-
   .nfl-chart-module[data-view="viewership"] #nfl-chart-subtitle {
     min-height: 80px;
   }
 }
-
-/* MLB Scatter (16-07): the plot height is reserved (480px, 360px on a phone) so a control
-   change never shifts the page; the status line reserves its lines for the same reason. */
 .mlb-scatter-plot {
   height: 480px;
   min-height: 0;
 }
-
 .mlb-scatter-status {
   margin: var(--space-xs) 0 0;
   min-height: 20px;
   font: var(--font-caption);
   color: var(--muted);
 }
-
-/* The left strip is 72px wide, so its label wraps inside it. */
 .band-info.mlb-left-info {
   box-sizing: border-box;
   width: 72px;
@@ -7015,18 +5304,14 @@ tr.is-matched > :first-child {
   line-height: 1.2;
   text-align: center;
 }
-
 @media (max-width: 480px) {
   .mlb-scatter-plot {
     height: 360px;
   }
-
   .mlb-scatter-status {
     min-height: 40px;
   }
 }
-
-/* Scatter header tools: the Round group dims, never reflows, outside Postseason. */
 .mlb-scatter-controls {
   display: flex;
   flex-wrap: wrap;
@@ -7034,62 +5319,46 @@ tr.is-matched > :first-child {
   justify-content: flex-end;
   gap: var(--space-sm);
 }
-
 .mlb-scatter-controls .reset-zoom {
   flex: none;
 }
-
 .mlb-scatter-controls .scatter-controls {
   flex-wrap: wrap;
 }
-
 .mlb-scatter-controls .segmented button[aria-disabled="true"] {
   background: var(--bg);
   color: var(--disabled);
   cursor: default;
 }
-
-/* With the Scatter's two control groups in the header, the hint drops to its own row (as the
-   NFL viewership module does) so it is not cut off at 1440px. */
 #mlb-chart-area .module-head:has([data-tools-for="scatter"]:not([hidden])) {
   flex-wrap: wrap;
 }
-
 #mlb-chart-area .module-head:has([data-tools-for="scatter"]:not([hidden])) .module-subtitle {
   flex-basis: 100%;
   order: 3;
 }
-
 @media (max-width: 480px) {
   .mlb-scatter-controls .axis-group {
     grid-template-columns: minmax(0, 1fr);
     row-gap: var(--space-xs);
   }
-
   .mlb-scatter-controls .segmented {
     display: flex;
     flex-wrap: wrap;
   }
-
   .mlb-scatter-controls .segmented button {
     flex: 1 1 auto;
     white-space: nowrap;
     padding: 0 var(--space-sm);
   }
 }
-
-/* ---------- This weekend (Phase 18): timeline grid ---------- */
-
 .wk-root {
   --wk-cell-h: 44px;
-  /* A cell of a game at a bowl and its name tag's hang below it: weekend.js EVENT_CELL_EXTRA
-     (44 + 4) and EVENT_TAG_HANG, held equal by a render test. */
   --wk-event-cell-h: 48px;
   --wk-event-hang: 8px;
   --wk-head-w: 96px;
   min-width: 0;
 }
-
 .wk-controls {
   display: flex;
   align-items: center;
@@ -7098,7 +5367,6 @@ tr.is-matched > :first-child {
   min-height: var(--space-xl);
   margin-bottom: var(--space-sm);
 }
-
 .wk-days {
   display: flex;
   gap: var(--space-xs);
@@ -7107,7 +5375,6 @@ tr.is-matched > :first-child {
   border-bottom: 1px solid var(--rule);
   flex: 1 1 auto;
 }
-
 .wk-days .chart-tab {
   height: var(--space-xl);
   padding: 0 var(--space-md);
@@ -7115,22 +5382,17 @@ tr.is-matched > :first-child {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-
-/* The count box keeps a min-width the view sets from the day's full count, so a pick never
-   moves the tabs (18-UI-REVIEW item 5); inline-block, so the tab's text never breaks. */
 .wk-count {
   display: inline-block;
   white-space: pre;
   color: var(--muted);
   font-weight: var(--weight-regular);
 }
-
 .wk-stepper {
   display: flex;
   align-items: center;
   flex: none;
 }
-
 .wk-step {
   width: var(--space-xl);
   height: var(--space-xl);
@@ -7142,26 +5404,21 @@ tr.is-matched > :first-child {
   border: none;
   cursor: pointer;
 }
-
 .wk-step--prev .game-caret {
   transform: rotate(90deg);
 }
-
 .wk-step--next .game-caret {
   transform: rotate(-90deg);
 }
-
 .wk-step[aria-disabled="true"] {
   color: var(--disabled);
   cursor: not-allowed;
 }
-
 @media (hover: hover) {
   .wk-step:not([aria-disabled="true"]):hover {
     background: var(--surface);
   }
 }
-
 .wk-week {
   width: 72px;
   text-align: center;
@@ -7169,25 +5426,19 @@ tr.is-matched > :first-child {
   font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
 }
-
 .wk-scroll {
   overflow-x: auto;
   position: relative;
   margin-top: var(--space-sm);
 }
-
-/* The CFB Bowls week (one page for the whole postseason, user 2026-12-16) scrolls inside its
-   own box, so the sticky time axis stays at the top while the days scroll under it. */
 .wk-scroll--tall {
   overflow: auto;
   max-height: 70vh;
 }
-
 .wk-grid {
   position: relative;
   border-bottom: 1px solid var(--rule-strong);
 }
-
 .wk-axis {
   position: sticky;
   top: 0;
@@ -7198,7 +5449,6 @@ tr.is-matched > :first-child {
   background: var(--bg);
   border-bottom: 1px solid var(--rule-strong);
 }
-
 .wk-corner {
   position: sticky;
   left: 0;
@@ -7214,12 +5464,10 @@ tr.is-matched > :first-child {
   font: var(--font-caption);
   color: var(--muted);
 }
-
 .wk-ticks {
   position: relative;
   flex: none;
 }
-
 .wk-tick {
   position: absolute;
   top: 0;
@@ -7233,21 +5481,15 @@ tr.is-matched > :first-child {
   color: var(--muted);
   white-space: nowrap;
 }
-
 .wk-body {
   position: relative;
 }
-
 .wk-row {
   display: flex;
 }
-
 .wk-row + .wk-row {
   border-top: 1px solid var(--rule);
 }
-
-/* A whole-week page (NFL): a day heading above each day's rows, on one shared axis. The label
-   holds the left edge while the lane scrolls sideways, like the row heads. */
 .wk-dayband {
   height: var(--space-xl);
   display: flex;
@@ -7256,20 +5498,14 @@ tr.is-matched > :first-child {
   background: var(--bg);
   border-bottom: 1px solid var(--rule);
 }
-
 .wk-daygroup + .wk-daygroup > .wk-dayband {
   border-top: 1px solid var(--rule-strong);
 }
-
-/* In the CFB Bowls box (user 2026-12-16) a day's heading sticks under the time axis while its
-   rows scroll past, so rows cut off at the top always carry their date; the next day's heading
-   pushes it away. Above the row heads and cells, below the axis. */
 .wk-scroll--tall .wk-dayband {
   position: sticky;
   top: var(--space-xl);
   z-index: 4;
 }
-
 .wk-dayband-label {
   position: sticky;
   left: 0;
@@ -7280,11 +5516,9 @@ tr.is-matched > :first-child {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-
 .wk-dayrows {
   position: relative;
 }
-
 .wk-rowhead {
   position: sticky;
   left: 0;
@@ -7297,23 +5531,17 @@ tr.is-matched > :first-child {
   border-right: 1px solid var(--rule-strong);
   display: flex;
   align-items: flex-start;
-  /* Logos centre in the column (user 2026-11-11): wide wordmarks barely move, and the round
-     marks (ABC, TNT, ESPNU) get equal room on both sides instead of a gap before the lane. */
   justify-content: center;
 }
-
-/* The mark sits on the first sub-row: a 44px box at the top of the column. */
 .wk-rowhead .net-mark,
 .wk-rowhead .wk-rowname {
   min-height: var(--wk-cell-h);
   max-width: 100%;
 }
-
 .wk-rowhead .wk-rowname,
 .wk-rowhead .net-name {
   text-align: center;
 }
-
 .wk-rowname,
 .wk-rowhead .net-name {
   font: var(--font-caption);
@@ -7323,19 +5551,16 @@ tr.is-matched > :first-child {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-
 .wk-rowname {
   display: flex;
   align-items: center;
 }
-
 .wk-lane {
   position: relative;
   flex: none;
   background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px);
   background-size: var(--wk-pxh) 100%;
 }
-
 .wk-cell {
   position: absolute;
   height: var(--wk-cell-h);
@@ -7354,26 +5579,21 @@ tr.is-matched > :first-child {
   cursor: pointer;
   transition: opacity 120ms;
 }
-
-/* Under a faded cell: the page background, so the hairlines stay behind the block. */
 .wk-underlay {
   position: absolute;
   height: var(--wk-cell-h);
   background: var(--bg);
   pointer-events: none;
 }
-
 .wk-cell--tint {
   background-image: linear-gradient(to right, var(--wk-edge) 4px, transparent 4px);
   padding-left: var(--space-sm);
 }
-
 .wk-cell--neutral {
   background: var(--surface);
   color: var(--ink);
   box-shadow: inset 0 0 0 1px var(--rule-strong);
 }
-
 .wk-line {
   display: flex;
   align-items: baseline;
@@ -7382,13 +5602,11 @@ tr.is-matched > :first-child {
   height: 18px;
   white-space: nowrap;
 }
-
 .wk-time {
   flex: none;
   font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
 }
-
 .wk-match {
   flex: 1 1 auto;
   min-width: 0;
@@ -7397,54 +5615,36 @@ tr.is-matched > :first-child {
   font-family: var(--plot);
   font-weight: var(--weight-regular);
 }
-
 .wk-tail {
   flex: none;
   margin-left: auto;
   font-weight: var(--weight-regular);
 }
-
 .wk-star {
   flex: none;
 }
-
 .wk-booth {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
 .wk-cell.is-faded,
 .wk-rowhead.is-faded {
   transition: opacity 120ms;
 }
-
 @media (hover: hover) {
   .wk-cell:hover {
     box-shadow: inset 0 0 0 1px var(--ink);
   }
 }
-
-/* A CFB lead booth: a thin gold frame inside the block (an outside outline hides under the
-   sticky axis and row heads). Gold holds against every deepened network fill in both themes;
-   a pick's ink ring replaces it. */
 .wk-cell--lead {
   box-shadow: inset 0 0 0 3px var(--lead-frame);
 }
-
-/* A game played at a bowl, CFP or not (user 2026-12-16; a CFP game away from a bowl gets only
-   the CFP mark): a 2px bronze frame at the cell's edge with a 1px
-   page keyline inside it (bronze and the dark theme's gold sit at 1.7:1), drawn as ::after so
-   it holds over the gold lead frame, the hover line and the fill. The cell is 4px taller and
-   keeps 8px under the booth line, where the name tag straddles the bottom edge, half inside
-   the cell and half in the 8px the event sub-row pitch leaves below it (weekend.js). An
-   unnamed bowl keeps the frame and the height with no tag. */
 .wk-cell--event {
   --wk-cell-h: var(--wk-event-cell-h);
   padding-bottom: var(--space-sm);
   overflow: visible;
 }
-
 .wk-cell--event::after {
   content: '';
   position: absolute;
@@ -7453,24 +5653,17 @@ tr.is-matched > :first-child {
   box-shadow: inset 0 0 0 1px var(--bg);
   pointer-events: none;
 }
-
-/* The gold lead frame runs on inside the bronze: 3px of gold still shows past the 3px frame. */
 .wk-cell--event.wk-cell--lead {
   box-shadow: inset 0 0 0 6px var(--lead-frame);
 }
-
 @media (hover: hover) {
   .wk-cell--event:hover::after {
     border-color: var(--ink);
   }
 }
-
 .wk-underlay--event {
   height: var(--wk-event-cell-h);
 }
-
-/* The name tag: a rounded bronze tag centred on the bottom edge, in the cell's caption face at
-   600. A long name truncates inside the cell's width. */
 .wk-event {
   display: inline-flex;
   align-items: center;
@@ -7487,7 +5680,6 @@ tr.is-matched > :first-child {
   line-height: 16px;
   white-space: nowrap;
 }
-
 .wk-cell .wk-event {
   position: absolute;
   z-index: 1;
@@ -7496,42 +5688,30 @@ tr.is-matched > :first-child {
   max-width: calc(100% - 2 * var(--space-sm));
   transform: translateX(-50%);
 }
-
 .wk-event-name {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-/* The CFP mark (a 12 x 16 image) takes the swords' 16px slot: 2px of air each side centres it. */
 .cfp-mark {
   padding: 0 2px;
 }
-
 .cfp-mark img {
   display: block;
 }
-
-/* The Time TBA strip's cells sit in a grid: an event cell keeps room for its hanging tag. */
 .wk-tba-body .wk-cell--event {
   margin-bottom: var(--wk-event-hang);
 }
-
-/* A phone row: the tag sits in flow under the booth line, at its own width. */
 .wk-item .wk-event {
   align-self: flex-start;
   margin-top: var(--space-xs);
 }
-
-/* The match ring (UI-SPEC decision 5): ink outline with a background keyline inside it. */
 .wk-cell.is-match {
   z-index: 2;
 }
-
 .wk-cell:focus-visible {
   z-index: 3;
 }
-
 @media (prefers-reduced-motion: reduce) {
   .wk-cell,
   .wk-cell.is-faded,
@@ -7539,47 +5719,36 @@ tr.is-matched > :first-child {
     transition: none;
   }
 }
-
-/* Stamp, Time TBA strip, ESPN+ and regional table, source line, empty and error states. */
 .wk-stamp,
 .wk-source {
   margin: 0;
   font: var(--font-caption);
   color: var(--muted);
 }
-
 .wk-stamp--picks {
   color: var(--ink);
 }
-
 .wk-fresh {
   margin: var(--space-md) 0 0;
   font: var(--font-caption);
   color: var(--muted);
 }
-
 .wk-source {
   margin-top: var(--space-md);
 }
-
-/* The saved-at line and the credits read as one block. */
 .wk-fresh + .wk-source {
   margin-top: var(--space-xs);
 }
-
 .wk-source a {
   color: inherit;
 }
-
 .wk-tba,
 .wk-compact {
   margin-top: var(--space-lg);
 }
-
 .wk-tba {
   border-top: 1px solid var(--rule-strong);
 }
-
 .wk-tba-head {
   display: flex;
   align-items: center;
@@ -7594,32 +5763,26 @@ tr.is-matched > :first-child {
   text-align: left;
   cursor: pointer;
 }
-
 .wk-tba-head[aria-expanded="false"] .game-caret {
   transform: rotate(-90deg);
 }
-
 .wk-tba-body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: var(--space-xs);
   padding-top: var(--space-sm);
 }
-
 .wk-tba-body .wk-cell {
   position: relative;
   width: auto;
 }
-
 .wk-compact-title {
   margin: 0 0 var(--space-sm) 0;
 }
-
 .wk-compact-table {
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--ink);
 }
-
 .wk-compact-table th,
 .wk-compact-table td {
   padding: var(--space-xs) var(--space-md) var(--space-xs) 0;
@@ -7628,66 +5791,53 @@ tr.is-matched > :first-child {
   vertical-align: middle;
   border-bottom-color: var(--rule);
 }
-
 .wk-compact-table tbody tr:last-child td {
   border-bottom: none;
 }
-
 .wk-compact-table th {
   border-bottom: 1px solid var(--rule-strong);
 }
-
 .wk-compact-table .wk-c-date {
   width: 96px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-
 .wk-compact-table .wk-c-time {
   width: 72px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-
 .wk-crow {
   cursor: pointer;
   transition: opacity 120ms;
 }
-
 .wk-crow.is-match > td:first-child {
   box-shadow: inset 2px 0 0 var(--ink);
   padding-left: var(--space-sm);
 }
-
 @media (prefers-reduced-motion: reduce) {
   .wk-crow {
     transition: none;
   }
 }
-
 .wk-empty {
   padding: var(--space-lg) 0;
 }
-
 .wk-empty-title {
   margin: 0;
   font: var(--font-body);
   font-weight: var(--weight-semibold);
 }
-
 .wk-empty-body {
   margin: var(--space-xs) 0 0 0;
   font: var(--font-body);
   color: var(--muted);
 }
-
 .wk-error {
   margin: var(--space-md) 0 0 0;
   font: var(--font-body);
   color: var(--error);
 }
-
-/* This weekend phone list (D-08): grouped by kickoff, one item per game. */
 .wk-group-title {
   margin: var(--space-md) 0 var(--space-sm) 0;
   padding-top: var(--space-md);
@@ -7696,7 +5846,6 @@ tr.is-matched > :first-child {
   font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
 }
-
 .wk-item {
   display: flex;
   align-items: center;
@@ -7714,28 +5863,23 @@ tr.is-matched > :first-child {
   cursor: pointer;
   transition: opacity 120ms;
 }
-
 .wk-item-mark {
   flex: none;
   width: 56px;
   min-width: 0;
   display: flex;
   align-items: center;
-  /* Centred like the timeline's row-label column (user 2026-11-11). */
   justify-content: center;
 }
-
 .wk-item-mark .net-mark {
   max-width: 100%;
   min-width: 0;
 }
-
 .wk-item-mark .net-logo {
   max-width: 100%;
   object-fit: contain;
   object-position: center;
 }
-
 .wk-item-mark .net-name,
 .wk-item-nonet {
   text-align: center;
@@ -7747,107 +5891,80 @@ tr.is-matched > :first-child {
   overflow: hidden;
   overflow-wrap: anywhere;
 }
-
 .wk-item-text {
   display: flex;
   flex-direction: column;
   min-width: 0;
   flex: 1 1 auto;
 }
-
-/* No line clamp (user 2026-11-14): iPhone Safari drew the clamp's ellipsis after a matchup that
-   wrapped onto exactly two lines, and a clamp at two lines hid the whole home side of a matchup
-   that needs three. The row grows instead (it has no fixed height); a word longer than the
-   line breaks rather than overflowing. */
 .wk-item-l1 {
   display: block;
   font: var(--font-body);
   overflow-wrap: break-word;
 }
-
 .wk-item-l2 {
   display: flex;
   gap: var(--space-xs);
   min-width: 0;
   font: var(--font-caption);
 }
-
-/* A CFB lead booth on the phone: the timeline's gold frame. A pick's ring below replaces it. */
 .wk-item--lead {
   box-shadow: inset 0 0 0 3px var(--lead-frame);
 }
-
 .wk-item.is-match {
   z-index: 2;
 }
-
 .wk-root--list .wk-tba-body {
   display: block;
 }
-
 .wk-root--list .wk-tba,
 .wk-root--list .wk-compact {
   margin-top: 0;
   border-top: none;
 }
-
 .wk-root--list .wk-tba-head {
   margin-top: var(--space-md);
   padding-top: var(--space-md);
   border-top: 1px solid var(--rule-strong);
 }
-
 @media (prefers-reduced-motion: reduce) {
   .wk-item {
     transition: none;
   }
 }
-
 @media (max-width: 480px) {
   .wk-controls {
     flex-wrap: wrap;
     gap: 0;
   }
-
   .wk-days {
     flex: 1 1 100%;
     margin-bottom: var(--space-xs);
   }
-
   .wk-stepper {
     margin-left: auto;
   }
-
   .wk-step {
     width: 44px;
     height: 44px;
   }
-
   .wk-compact-table td,
   .wk-compact-table th {
     height: var(--space-2xl);
   }
 }
-
-/* ---------- This weekend map (Phase 24) ---------- */
-
-/* The right cluster of the control row: view switch, then the week stepper. */
 .wk-controls-right {
   display: flex;
   align-items: center;
   gap: var(--space-md);
   flex: none;
 }
-
-/* Timeline | Map: two square segments in one 1px frame. Selected is ink on surface (the
-   accent stays reserved for focus), unselected is muted on the page. */
 .wk-view-switch {
   display: inline-flex;
   height: var(--space-xl);
   border: 1px solid var(--rule-strong);
   box-sizing: border-box;
 }
-
 .wk-view-seg {
   position: relative;
   min-width: 80px;
@@ -7863,36 +5980,29 @@ tr.is-matched > :first-child {
   text-align: center;
   cursor: pointer;
 }
-
 .wk-view-seg + .wk-view-seg {
   border-left: 1px solid var(--rule-strong);
 }
-
 .wk-view-seg[aria-pressed="true"] {
   background: var(--surface);
   color: var(--ink);
   font-weight: var(--weight-semibold);
   cursor: default;
 }
-
 @media (hover: hover) {
   .wk-view-seg[aria-pressed="false"]:hover {
     background: var(--surface);
   }
 }
-
-/* The map body: the box, the key under it, then the lists. */
 .wk-map-wrap {
   position: relative;
 }
-
 .wk-map-box {
   width: 100%;
   height: 520px;
   margin-top: var(--space-sm);
   background: var(--bg);
 }
-
 .wk-map-wrap .map-overlay {
   top: 50%;
   left: 50%;
@@ -7900,12 +6010,10 @@ tr.is-matched > :first-child {
   font: var(--font-caption);
   text-align: center;
 }
-
 .wk-map-wrap .wk-map-fail {
   font: var(--font-body);
   color: var(--error);
 }
-
 .wk-map-key {
   display: flex;
   flex-direction: column;
@@ -7915,17 +6023,14 @@ tr.is-matched > :first-child {
   font: var(--font-body);
   color: var(--muted);
 }
-
 .wk-map-key-part {
   min-width: 0;
 }
-
 .wk-map-key-heading {
   margin: 0 0 var(--space-xs);
   font-weight: var(--weight-semibold);
   color: var(--ink);
 }
-
 .wk-map-key-row {
   display: flex;
   flex-wrap: wrap;
@@ -7935,76 +6040,60 @@ tr.is-matched > :first-child {
   padding: 0;
   list-style: none;
 }
-
 .wk-map-key-item {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
   white-space: nowrap;
 }
-
 .wk-map-key-item svg {
   flex: none;
 }
-
 .wk-map-key-row--nets {
   font: var(--font-caption);
 }
-
 .wk-map-key-caption {
   margin: var(--space-xs) 0 0;
   font: var(--font-caption);
   color: var(--muted);
 }
-
 .wk-map-key-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   flex: none;
 }
-
-/* "Not on the map" reuses the Time TBA strip; only its note line is new. */
 .wk-notmap-note {
   margin: 0;
   padding-top: var(--space-xs);
   font: var(--font-caption);
   color: var(--muted);
 }
-
-/* The phone card's one button: 44px, full card width, ink on surface, 1px frame. */
 .chart-tooltip[data-kind='game'] {
   max-width: min(320px, calc(100vw - 32px));
 }
-
 .chart-tooltip .tooltip-game-matchup {
   font-size: 14px;
 }
-
 .chart-tooltip .tooltip-game-booth,
 .chart-tooltip .tooltip-game-kickoff,
 .chart-tooltip .tooltip-game-venue {
   font: var(--font-caption);
 }
-
 .chart-tooltip .tooltip-game-booth {
   font-weight: var(--weight-semibold);
 }
-
 .chart-tooltip .tooltip-game-kickoff,
 .chart-tooltip .tooltip-game-venue {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-
 .chart-tooltip .tooltip-game-star {
   margin-right: var(--space-xs);
 }
-
 .chart-tooltip[data-kind='game'][data-phone] {
   pointer-events: auto;
 }
-
 .tt-open-game {
   display: block;
   width: 100%;
@@ -8019,111 +6108,75 @@ tr.is-matched > :first-child {
   font-weight: var(--weight-semibold);
   cursor: pointer;
 }
-
 @media (max-width: 480px) {
-  /* Day tabs take the first line; the switch (left) and stepper (right) share the second. */
   .wk-controls-right {
     flex: 1 1 100%;
     justify-content: space-between;
   }
-
   .wk-view-seg::after {
     content: "";
     position: absolute;
     inset: -7px 0;
   }
-
   .wk-map-box {
     height: auto;
     aspect-ratio: 975 / 610;
   }
-
   .wk-map-key {
     margin-bottom: var(--space-md);
   }
 }
-
-/* Phase 28 matchup marks: the ranked badge (a star with an R cut out, currentColor, never gold)
-   sits in reserved padding so it never shifts layout; conference logos follow the sketch 007
-   sizes. The modal and Matched games rules live with their own modules. */
 .rk-badge {
   display: inline-block;
   flex: none;
   line-height: 0;
 }
-
 .rk-badge svg {
   display: block;
   height: 100%;
   width: auto;
   overflow: visible;
 }
-
-/* A cell's marks sit in its top-right corner (user pick B2, 2026-11-11): the badge on the
-   matchup line, the rivalry swords in its place when alone, else under it on the booth line.
-   Each line gives up room only for a mark drawn on it (user 2026-11-11, reversing the
-   2026-11-03 "reserve badge space everywhere"): 20px more than the cell's 8px padding, so the
-   text stops 4px short of the 18px mark at 6px in. A plain cell uses its full width. */
 .wk-cell.rk-has .wk-line1,
 .wk-cell.rv-has .wk-line1,
 .wk-cell.rk-has.rv-has .wk-line2 {
   margin-right: 20px;
 }
-
 .wk-cell .rk-badge {
   position: absolute;
   top: 4px;
   right: 6px;
   height: 18px;
 }
-
-/* The swords: 16px centred in the badge's 18px slot, in the cell's text colour (never the
-   rivalry red, which fails on the family fills), strokes a touch heavier to sit beside the
-   solid badge. Under a badge they centre on the booth line (22-40px). */
 .rv-mark {
   position: absolute;
   line-height: 0;
 }
-
 .rv-mark .game-type-icon {
   display: block;
   width: 16px;
   height: 16px;
   color: currentColor;
 }
-
 .rv-mark path[stroke] {
   stroke-width: 1.5;
 }
-
 .wk-cell .rv-mark {
   top: 5px;
   right: 7px;
 }
-
 .wk-cell.rk-has .rv-mark {
   top: 23px;
 }
-
-/* A phone row's marks sit 6px in from its right edge (the badge's 18px slot spans 6-24px), and
-   a line gives up room only for a mark drawn on it (user 2026-11-11): 12px more than the row's
-   16px padding, so the text stops 4px short of the mark. A plain row uses its full width. */
 .wk-item.rk-has .wk-item-l1,
 .wk-item.rv-has .wk-item-l1,
 .wk-item.rk-has.rv-has .wk-item-l2 {
   margin-right: 12px;
 }
-
-/* The phone row's badge centres on the matchup lines (user feedback 2026-11-03), line 1 or
-   all of the lines when the matchup wraps, never the booth line or the whole row: the
-   matchup's own wrapper (.wk-item-mu) is its positioning context, and that wrapper is exactly
-   as tall as the matchup's lines. Its right edge is the row's content edge (16px in), so
-   right: -10px puts the badge 6px in from the row's edge. */
 .wk-item-mu {
   position: relative;
   min-width: 0;
 }
-
 .wk-item-mu .rk-badge {
   position: absolute;
   top: 50%;
@@ -8131,69 +6184,42 @@ tr.is-matched > :first-child {
   height: 18px;
   transform: translateY(-50%);
 }
-
-/* The swords centre in the same slot: on the matchup lines when alone, else on the booth line
-   under the badge (the booth line's box ends 12px short of the content edge, so 28px in). */
 .wk-item-mu .rv-mark,
 .wk-item-l2 .rv-mark {
   top: 50%;
   transform: translateY(-50%);
 }
-
 .wk-item-mu .rv-mark {
   right: -9px;
 }
-
 .wk-item-l2 {
   position: relative;
 }
-
 .wk-item-l2 .rv-mark {
   right: -21px;
 }
-
-/* A wrapping matchup breaks before its joiner (user decisions 2026-11-03): the joiner, the
-   home side and an inline badge form one inline-block after the plain away text, so the space
-   before the joiner is the only break between the sides, and a home part longer than its line
-   still wraps inside itself. A rank stays on the line of the word after it. Built by
-   matchup-wrap.js for the two tables, the phone rows, the map card and the modal title. */
 .mu-part {
   display: inline-block;
 }
-
 .mu-glue {
   white-space: nowrap;
 }
-
 .wk-c-game .rk-badge {
   height: 18px;
   vertical-align: middle;
   margin-left: 6px;
-  /* middle centres on the x-height and drew the star low beside the capitals and figures;
-     a relative nudge lifts it without touching the line box. */
   position: relative;
   top: -2px;
 }
-
-/* Only a ranked card keeps the badge's padding (user 2026-11-11, reversing the 2026-11-03
-   "reserve badge space everywhere"): text wraps on what is visible. Other cards keep 16px. */
 .chart-tooltip.rk-has {
   padding-right: 43.5px;
 }
-
 .chart-tooltip .rk-badge {
   position: absolute;
   top: 13.3px;
   right: 10px;
   height: 25.5px;
 }
-
-/* Each logo is sized by area (conf-logos.js sets --cf-scale per file): its drawn height is the
-   surface's nominal height (--cf-h) times the scale, and the block margins add back the
-   difference, so the margin box, and with it every row, cell, card and title, stays at the
-   nominal height whatever the logo's shape. These defaults (20px nominal, 64px cap, contain so
-   wide wordmarks shrink without squashing) are the modal Conference line's; the filter slot
-   and the card override them below. */
 .cf-logo {
   --cf-h: 20px;
   display: inline-block;
@@ -8204,34 +6230,25 @@ tr.is-matched > :first-child {
   object-fit: contain;
   vertical-align: middle;
 }
-
-/* The Mountain West brand guide sets a 24px minimum for the MW Rock, so it is drawn 24px high
-   on every surface; the negative margin keeps its margin box at the nominal height. */
 .cf-logo[data-cf="Mountain West"] {
   height: 24px;
   margin-block: calc((var(--cf-h) - 24px) / 2);
 }
-
 .cf-sep {
   color: var(--muted);
 }
-
 .cf-slot {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
   width: 44px;
-  /* The row's 4px gap left the slot-wide wordmarks (ACC, Big Ten, C-USA) touching the checkbox
-     and the name; 4px more each side gives them 8px, as the sign-off render showed. */
   margin-inline: 4px;
 }
-
 .cf-slot .cf-logo {
   --cf-h: 16px;
   max-width: 44px;
 }
-
 .chart-tooltip .cf-card-line {
   display: flex;
   align-items: center;
@@ -8240,109 +6257,62 @@ tr.is-matched > :first-child {
   font: var(--font-caption);
   color: var(--muted);
 }
-
 .chart-tooltip .cf-card-line .cf-logo {
   --cf-h: 16px;
   max-width: 48px;
 }
-
-/* Phase 28 modal and Matched games marks (sketch 008). The badge ends the modal title, inline on
-   its own line, and never changes the title's height; the Conference and Network lines centre
-   their marks on the text with flex (no gap), and each text run keeps its own spaces. */
-/* The badge sits 5px below the baseline (sketch 006's vertical-align: -5px), drawn there by a
-   -5px bottom margin on a baseline-aligned box, and its top is pulled in by a negative margin:
-   an inline block's margin box sets the line height, so the title stays exactly as tall while
-   the badge draws in the sketched place. */
 #panel-title .rk-badge {
   height: 26px;
   vertical-align: baseline;
   margin: -6px -36px -5px 10px;
 }
-
 #panel-title .rk-glue {
   white-space: nowrap;
 }
-
-/* Every width (review WR-05): a ranked title (rk-has, panel.js) keeps 36px (the badge's 10px
-   gap and 26px width) free at the end of each line, and the badge takes no inline room of its
-   own (its -36px end margin above cancels its width and gap), so it overhangs into that space
-   after the last word and a ranked title's breaks never depend on the badge. A title without
-   the badge reserves nothing (user 2026-11-11, reversing the 2026-11-03 "reserve badge space
-   everywhere"). flow-root keeps the title's box clear of the floated close button, so the
-   reserved space on the lines beside the x is free too, rather than under the button. */
 #panel-title {
   position: relative;
   display: flow-root;
 }
-
 #panel-title.rk-has {
   padding-inline-end: 36px;
 }
-
-/* A wrapped title (user feedback 2026-11-03; panel.js sets rk-wrapped from the measured line
-   count) moves the badge into the reserved 36px at the right and centres it on the title's
-   lines, as the map card does; on one line it stays glued to the last word. The title has no
-   block padding, so 50% of its box is the middle of its lines. Out of flow either way, so the
-   line breaks and the height do not change. The longest-line gap is a table-only rule (user,
-   2026-11-03); the title keeps its right-edge placement. */
 #panel-title.rk-wrapped .rk-badge {
   position: absolute;
   top: 50%;
-  right: 6px; /* a gap from the close button; 26px badge + 6px stays inside the 36px */
+  right: 6px; 
   margin: 0;
   transform: translateY(-50%);
 }
-
 .panel-conferences,
 .panel-networks {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
 }
-
 .panel-mark-text {
   white-space: pre;
 }
-
 .cf-line {
   display: inline-flex;
   align-items: center;
 }
-
 .cf-line .cf-sep {
   margin-inline: 0.3em;
 }
-
 .games-table td.matchup .rk-badge {
   height: 18px;
   vertical-align: middle;
   margin-left: 6px;
-  /* middle centres on the x-height and drew the star low beside the capitals and figures;
-     a relative nudge lifts it without touching the line box. */
   position: relative;
   top: -2px;
 }
-
-/* The two tables' matchup cells hold their lines in one block (matchup-wrap.js
-   fillTableMatchup), exactly as tall as the lines, so it is the badge's reference whatever the
-   row's other cells do. On one line the badge stays inline after the last word. A wrapped
-   ranked cell (user decision 2026-11-03, the map card as reference; matchup-wrap.js sets
-   rk-wrapped from the inline layout's line count, on render and on every resize) gives its
-   lines the badge's 24px (18px badge, 6px gap) at the end and centres the badge on the lines,
-   its left edge 6px after the longest line's right edge (--rk-line-end, measured by
-   syncBadgeWrap once the class is on; user feedback 2026-11-03: the same gap as one line, not
-   the cell's right edge). The longest line ends inside the content box, so the badge never
-   overlaps the text and stays inside the 24px. Unwrapped cells reserve nothing (the user's
-   earlier choice for the tables). */
 .mu-lines {
   display: block;
 }
-
 .mu-lines.rk-wrapped {
   position: relative;
   padding-inline-end: 24px;
 }
-
 .wk-c-game .mu-lines.rk-wrapped .rk-badge,
 .games-table td.matchup .mu-lines.rk-wrapped .rk-badge {
   position: absolute;
