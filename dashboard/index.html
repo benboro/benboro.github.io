@@ -111,12 +111,28 @@
         ["decrypt"]);
     }
 
-    async function fetchAndDecrypt(key) {
-      /* cache: no-store + ts param bust both the browser cache and the GitHub
-         Pages CDN so background refreshes see new publishes promptly. */
-      var res = await fetch(SNAPSHOT_URL + "?ts=" + Date.now(), { cache: "no-store" });
+    /* ETag of the last snapshot decrypted, so an unchanged one is skipped. */
+    var lastEtag = null;
+
+    /* Unlock (no options): cache: no-store + ts param bust both the browser
+       cache and the GitHub Pages CDN, so the page opens on the newest publish.
+       Background refresh ({ ifChanged: true }): the plain URL revalidated with
+       If-None-Match, so an unchanged snapshot costs a 304 instead of the whole
+       file each minute, and resolves to null without being decrypted. The CDN
+       holds a copy for up to 10 minutes, so a new publish can take that long
+       to appear, and its copy can be older than the one the unlock fetched;
+       the runtime ignores a snapshot older than the one on screen. */
+    async function fetchAndDecrypt(key, options) {
+      var ifChanged = !!(options && options.ifChanged);
+      var res = ifChanged
+        ? await fetch(SNAPSHOT_URL, { cache: "no-cache" })
+        : await fetch(SNAPSHOT_URL + "?ts=" + Date.now(), { cache: "no-store" });
       if (!res.ok) throw new Error("snapshot fetch failed: " + res.status);
+      var etag = res.headers.get("ETag");
+      /* Read the body before deciding: a response left unread may never reach
+         the browser's cache, and then every poll would download it again. */
       var buf = new Uint8Array(await res.arrayBuffer());
+      if (ifChanged && etag && etag === lastEtag) return null;
       if (buf.length < MAGIC_BYTES.length + NONCE_LEN + 16) throw new Error("snapshot truncated");
       for (var i = 0; i < MAGIC_BYTES.length; i++) {
         if (buf[i] !== MAGIC_BYTES[i]) throw new Error("not a dashboard snapshot");
@@ -127,7 +143,9 @@
         { name: "AES-GCM", iv: nonce, additionalData: MAGIC_BYTES }, key, ciphertext);
       var text = await new Response(
         new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
-      return JSON.parse(text);
+      var payload = JSON.parse(text);
+      lastEtag = etag;
+      return payload;
     }
 
     /* Shared with the payload runtime (survives document.write). */
